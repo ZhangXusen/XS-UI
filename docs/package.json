@@ -4,10 +4,10 @@
   "description": "11",
   "main": "index.js",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:dev": "node scripts/vitepress.mjs dev docs",
+    "docs:build": "node scripts/vitepress.mjs build docs",
     "deploy": "./deploy.sh",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "node scripts/vitepress.mjs preview docs"
   },
   "type": "module",
   "keywords": [],
@@ -27,7 +27,6 @@
     "@fullcalendar/interaction": "^5.11.2",
     "@vitepress-demo-preview/component": "^2.3.2",
     "@vitepress-demo-preview/plugin": "^1.2.3",
-    "element-plus": "^2.2.12",
-    "elements-plus-plus": "^1.0.6"
+    "element-plus": "^2.2.12"
   }
 }

@@ -6,7 +6,10 @@
 -->
 <template>
   <Table
-    v-model:editRawIndex="editRowIndex"
+    v-model:edit-row-index="editRowIndex"
+    v-model:current-page="current"
+    v-model:page-size="pageSize"
+    :loading="loading"
     :data="tableData"
     :element-loading-icon="svg"
     :options="options"
@@ -39,10 +42,12 @@
       </el-popover>
     </template>
     <!-- 自定义编辑状态的√,×部分 -->
-    <template #editCell>
+    <template #editCell="{ confirm, cancel }">
       <div style="display: flex; align-items: center; margin-left: 5px">
-        <el-button size="small">取消</el-button>
-        <el-button size="small" type="primary">确定</el-button>
+        <el-button size="small" @click.stop="cancel()">取消</el-button>
+        <el-button size="small" type="primary" @click.stop="confirm()">
+          确定
+        </el-button>
       </div>
     </template>
 
@@ -66,6 +71,7 @@ import {
 import axios from "axios"
 
 const tableData = ref([])
+const loading = ref(false)
 
 const options: TableOptions[] = [
   {
@@ -102,6 +108,7 @@ const edit = (scope: any) => {
   editRowIndex.value = "edit" //区分点击的是哪个按钮
 }
 const getData = () => {
+  loading.value = true
   axios
     .post("/api/list", {
       current: current.value,
@@ -111,6 +118,9 @@ const getData = () => {
       // console.log(res.data);
       tableData.value = res.data.data.rows
       total.value = res.data.data.total
+    })
+    .finally(() => {
+      loading.value = false
     })
 }
 onMounted(() => {

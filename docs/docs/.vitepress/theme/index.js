@@ -1,6 +1,5 @@
 import ElementPlus from "element-plus"
 import "element-plus/dist/index.css"
-import "elements-plus-plus/style.css"
 import DefaultTheme from "vitepress/theme"
 // import "plugin-that-access-window-on-import";
 import { AntDesignContainer } from "@vitepress-demo-preview/component"
@@ -13,7 +12,7 @@ export default {
     app.use(ElementPlus)
     app.component("demo-preview", AntDesignContainer)
     if (!import.meta.env.SSR) {
-      const zxUI = await import("elements-plus-plus")
+      const zxUI = await import("@element-plus-plus/business-components")
       app.use(zxUI.default)
     }
   }

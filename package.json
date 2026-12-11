@@ -1,7 +1,8 @@
 {
   "name": "elements-plus-plus",
   "version": "1.0.0",
-  "homepage": "https://github.io/ZhangXusen/Elements-plus-plus",
+  "homepage": "https://zhangxusen.github.io/XS-UI/",
+  "packageManager": "pnpm@9.15.9",
   "workspaces": [
     "packages/*",
     "play",
@@ -12,9 +13,14 @@
     "pnpm": ">=9"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "pnpm --filter @elements-plus-plus/play dev",
+    "build": "pnpm --filter @elements-plus-plus/play build",
+    "preview": "pnpm --filter @elements-plus-plus/play preview",
+    "docs:dev": "pnpm --filter elements-plus-plus-docs docs:dev",
+    "docs:build": "pnpm --filter elements-plus-plus-docs docs:build",
+    "docs:preview": "pnpm --filter elements-plus-plus-docs docs:preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "build:components": "node ./command/build.js",
     "lib": "npm run build:components && cp package.json",
     "prettier": "prettier --write .",
@@ -38,6 +44,9 @@
     "vue": "^3.3.4"
   },
   "devDependencies": {
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^24.1.3",
+    "vitest": "^3.2.4",
     "@commitlint/cli": "^19.4.0",
     "@commitlint/config-conventional": "^19.2.2",
     "@commitlint/types": "^19.0.3",

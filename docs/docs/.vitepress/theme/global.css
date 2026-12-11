@@ -142,12 +142,12 @@ svg {
   fill: var(--vp-c-text-1);
 }
 h1 {
-  // h1 标签渐变色文本
+  /* h1 标签渐变色文本 */
   display: inline-block;
   -webkit-background-clip: text;
   background-clip: text;
   color: #0000;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   background-image: linear-gradient(to right, #09c8ce, #eb2f96);
   margin-bottom: 20px;
 }
@@ -301,9 +301,9 @@ h1 {
   width: 32px;
   height: 32px;
 }
-.icon,
-.title,
-.details {
+.VPFeatures .icon,
+.VPFeatures .title,
+.VPFeatures .details {
   font-size: 18px;
   color: #fff;
   transition: all 0.25s;

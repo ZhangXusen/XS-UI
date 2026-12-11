@@ -51,7 +51,10 @@ export default {
   install(app: App) {
     for (const i in Icons) {
       app.component(`el-icon-${toLine(i)}`, (Icons as any)[i])
-      console.log((Icons as any)[i])
+      // 兼容旧版未使用连字符的图标名称，例如 el-icon-arrowup。
+      if (toLine(i) !== i.toLowerCase()) {
+        app.component(`el-icon-${i.toLowerCase()}`, (Icons as any)[i])
+      }
     }
     components.map((item) => {
       return app.use(item)

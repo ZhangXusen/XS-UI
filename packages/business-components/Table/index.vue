@@ -10,6 +10,7 @@
     :data="tableData"
     :element-loading-background="elementLoadingBackground"
     :element-loading-spinner="elementLoadingIcon"
+    :element-loading-svg="elementLoadingSvg"
     :element-loading-svg-view-box="elementLoadingSvgViewBox"
     :element-loading-text="elementLoadingText"
     v-bind="$attrs"
@@ -39,18 +40,28 @@
                 <slot
                   v-if="$slots.editCell"
                   :scope="scope"
+                  :confirm="() => check(scope)"
+                  :cancel="() => close(scope)"
                   name="editCell"
                 ></slot>
                 <!-- 默认√×内容 -->
                 <div v-else class="icons">
-                  <el-icon-check
-                    class="check"
+                  <button
+                    type="button"
+                    class="cell-action check"
+                    aria-label="确认编辑"
                     @click.stop="check(scope)"
-                  ></el-icon-check>
-                  <el-icon-close
-                    class="close"
+                  >
+                    <Check />
+                  </button>
+                  <button
+                    type="button"
+                    class="cell-action close"
+                    aria-label="取消编辑"
                     @click.stop="close(scope)"
-                  ></el-icon-close>
+                  >
+                    <Close />
+                  </button>
                 </div>
               </div>
             </template>
@@ -58,17 +69,23 @@
             <template v-else>
               <slot v-if="item.slot" :name="item.slot" :scope="scope"></slot>
               <span v-else>{{ scope.row[item.prop] }}</span>
-              <component
-                :is="`el-icon-${toLine(editIcon)}`"
+              <button
                 v-if="item.editable"
+                type="button"
+                class="cell-action"
+                :aria-label="'编辑' + item.label"
                 @click.stop="clickEdit(scope)"
-              ></component>
+              >
+                <component :is="editIconComponent" />
+              </button>
             </template>
           </template>
         </template>
       </el-table-column>
     </template>
     <el-table-column
+      v-if="actionOptions"
+      column-key="xs-table-action"
       :align="actionOptions?.align"
       :label="actionOptions?.label"
       :width="actionOptions?.width"
@@ -85,7 +102,7 @@
     class="pagination"
   >
     <el-pagination
-      :currentPage="currentPage"
+      :current-page="currentPage"
       :page-size="pageSize"
       :page-sizes="pageSizes"
       :total="total"
@@ -98,18 +115,30 @@
 
 <script lang="ts" setup>
 import { cloneDeep } from "lodash"
-import { computed, onMounted, PropType, ref, watch } from "vue"
-import { TableOptions } from "./types"
-import { toLine } from "@element-plus-plus/utils"
+import { computed, ref, watch } from "vue"
+import type { PropType } from "vue"
+import * as Icons from "@element-plus/icons-vue"
+import { Check, Close, Edit } from "@element-plus/icons-vue"
+import type { TableOptions, TableRow } from "./types"
 
-let props = defineProps({
+interface CellScope {
+  row: TableRow
+  $index: number
+  column: { id: string; property: string; columnKey?: string }
+}
+
+const props = defineProps({
   options: {
     type: Array as PropType<TableOptions[]>,
     required: true
   },
   data: {
-    type: Array,
+    type: Array as PropType<TableRow[]>,
     required: true
+  },
+  loading: {
+    type: Boolean,
+    default: false
   },
   //加载过程配置
   elementLoadingText: {
@@ -180,30 +209,51 @@ const actionOptions = computed(() =>
   props.options.find((item) => item.action === true)
 )
 
-const isLoading = computed(() => !props.data || props.data.length === 0)
+const isLoading = computed(() => props.loading)
+const editIconComponent = computed(() => {
+  const name = props.editIcon.toLowerCase().replace(/-/g, "")
+  const key = Object.keys(Icons).find((key) => key.toLowerCase() === name)
+  return key ? Icons[key as keyof typeof Icons] : Edit
+})
 
 //可编辑单元格逻辑处理
 const emits = defineEmits([
   "check",
   "close",
   "update:editRowIndex",
+  "update:currentPage",
+  "update:pageSize",
   "size-change",
   "current-change"
 ])
 
-let currentEdit = ref<string>("") //当前点击的单元格
+const currentEdit = ref<string>("")
+let editingCell: { row: TableRow; prop: string; value: unknown } | undefined
 
-const clickEdit = (scope: any) => {
-  // console.log(scope); //$index+column.id
+const restoreCell = () => {
+  if (editingCell)
+    editingCell.row[editingCell.prop] = cloneDeep(editingCell.value)
+  editingCell = undefined
+}
+
+const clickEdit = (scope: CellScope) => {
+  restoreCell()
+  editingCell = {
+    row: scope.row,
+    prop: scope.column.property,
+    value: cloneDeep(scope.row[scope.column.property])
+  }
   currentEdit.value = scope.$index + scope.column.id //每一单元格唯一标识
 }
 //点√
-const check = (scope: any) => {
+const check = (scope: CellScope) => {
   currentEdit.value = ""
+  editingCell = undefined
   emits("check", scope)
 }
 // 点×
-const close = (scope: any) => {
+const close = (scope: CellScope) => {
+  restoreCell()
   currentEdit.value = ""
   emits("close", scope)
 }
@@ -214,45 +264,47 @@ const close = (scope: any) => {
 
 //可编辑列逻辑处理
 
-const tableData = ref<any[]>(cloneDeep(props.data)) //拷贝表格数据
+const tableData = ref<TableRow[]>([])
 
 const cloneEditRowIndex = ref<string>(props.editRowIndex) //拷贝标识符
 watch(
   () => props.data,
   (newVal) => {
-    tableData.value = cloneDeep(newVal)
-    tableData.value.map((item) => {
-      //rowEdit :是否可编辑的状态！
-      item.rowEdit = false
-    })
+    editingCell = undefined
+    currentEdit.value = ""
+    tableData.value = cloneDeep(newVal).map((item) => ({
+      ...item,
+      rowEdit: false
+    }))
   },
-  { deep: true }
+  { deep: true, immediate: true }
 )
 //监听父组件标识
 watch(
   () => props.editRowIndex, //当前点击的是编辑还是取消
   (newVal) => {
-    if (newVal) {
-      cloneEditRowIndex.value = newVal
-    }
+    cloneEditRowIndex.value = newVal
+    if (!newVal)
+      tableData.value.forEach((row) => {
+        row.rowEdit = false
+      })
   }
 )
-onMounted(() => {
-  tableData.value.map((item) => {
-    // 初始化所有行不可编辑
-    //rowEdit :是否可编辑的状态！
-    item.rowEdit = false
-  })
-})
 
 //点击每一行的事件
-const rowClick = (row: any, col: any) => {
+const rowClick = (row: TableRow, col: CellScope["column"] | undefined) => {
   // console.log(row);
   // console.log(col);
   //判断点击的是否为操作项
-  if (col.label === actionOptions!.value.label) {
+  if (actionOptions.value && col?.columnKey === "xs-table-action") {
     //编辑行
-    if (props.isEditRow && cloneEditRowIndex.value === props.editRowIndex) {
+    if (
+      props.isEditRow &&
+      props.editRowIndex &&
+      cloneEditRowIndex.value === props.editRowIndex
+    ) {
+      restoreCell()
+      currentEdit.value = ""
       //当前点击的按钮是做可编辑操作
       row.rowEdit = !row.rowEdit
       // 重置其他行的可编辑标识
@@ -270,10 +322,12 @@ const rowClick = (row: any, col: any) => {
 //分页处理
 //条数改变
 const handleSizeChange = (val: number) => {
+  emits("update:pageSize", val)
   emits("size-change", val)
 }
 //页数改变
 const handleCurrentChange = (val: number) => {
+  emits("update:currentPage", val)
   emits("current-change", val)
 }
 
@@ -296,13 +350,39 @@ svg {
   display: flex;
 
   .check {
-    color: red;
+    color: var(--el-color-success);
     cursor: pointer;
   }
 
   .close {
-    color: green;
+    color: var(--el-color-danger);
     cursor: pointer;
+  }
+}
+
+.cell-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  margin-left: 4px;
+  padding: 4px;
+  color: var(--el-color-primary);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 2px solid var(--el-color-primary);
+  }
+
+  svg {
+    position: static;
+    width: 16px;
+    height: 16px;
+    margin: 0;
   }
 }
 

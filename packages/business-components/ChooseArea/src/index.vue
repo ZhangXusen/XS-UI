@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="xs-choose-area">
     <el-select placeholder="请选择省份" clearable v-model="province">
       <el-option :value="item.name" v-for="item in AllAreas" :key="item.code">
         {{ item.name }}
@@ -9,7 +9,6 @@
       :disabled="!province"
       placeholder="请选择城市"
       v-model="city"
-      style="margin: 0 10px"
       clearable
     >
       <el-option
@@ -124,6 +123,15 @@ watch(
 </script>
 
 <style lang="scss" scoped>
+.xs-choose-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  :deep(.el-select) {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+}
 svg {
   width: 1.5em;
   height: 1.5em;

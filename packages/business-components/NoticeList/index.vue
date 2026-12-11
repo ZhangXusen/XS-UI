@@ -1,152 +1,172 @@
-<!--
- * @Description:
- * @Version: 1.0
- * @Author: 小国际
- * @Date: 2023-03-28 20:16:21
- * @LastEditors: 小国际
- * @LastEditTime: 2023-03-28 20:26:53
--->
 <template>
-  <el-tabs>
-    <el-tab-pane v-for="(item, index) in list" :key="index" :label="item.title">
-      <el-scrollbar max-height="300px">
-        <div
-          v-for="(item1, index1) in item.content"
-          :key="index1"
-          class="container"
-          @click="clickItem(item1, index1)"
-        >
-          <div v-if="item1.avatar" class="avatar">
-            <el-avatar :size="33" :src="item1.avatar"></el-avatar>
+  <div class="xs-notice-list">
+    <el-tabs v-if="list.length" stretch>
+      <el-tab-pane
+        v-for="(group, groupIndex) in list"
+        :key="groupIndex"
+        :name="String(groupIndex)"
+        :label="group.title"
+      >
+        <el-scrollbar max-height="300px">
+          <div v-if="group.content.length" class="xs-notice-list__items">
+            <button
+              v-for="(item, index) in group.content"
+              :key="index"
+              class="xs-notice-list__item"
+              type="button"
+              @click="clickItem(item, index)"
+            >
+              <el-avatar
+                v-if="item.avatar"
+                :size="36"
+                :src="item.avatar"
+                class="xs-notice-list__avatar"
+              />
+              <span class="xs-notice-list__content">
+                <span class="xs-notice-list__title">
+                  <span>{{ item.title }}</span>
+                  <el-tag
+                    v-if="item.tag"
+                    :type="item.tagType || undefined"
+                    size="small"
+                  >
+                    {{ item.tag }}
+                  </el-tag>
+                </span>
+                <span v-if="item.desc" class="xs-notice-list__description">
+                  {{ item.desc }}
+                </span>
+                <span v-if="item.time" class="xs-notice-list__time">
+                  {{ item.time }}
+                </span>
+              </span>
+            </button>
           </div>
-          <div class="content">
-            <div v-if="item1.title" class="content-tit">
-              <div>{{ item1.title }}</div>
-              <el-tag v-if="item1.tag" :type="item1.tagType" size="small">
-                {{ item1.tag }}
-              </el-tag>
-            </div>
-            <div v-if="item1.desc" class="content-time">
-              {{ item1.desc }}
-            </div>
-            <div v-if="item1.time" class="content-time">
-              {{ item1.time }}
-            </div>
-          </div>
-        </div>
-        <div class="actions">
-          <div
-            v-for="(action, i) in actions"
-            :key="i"
-            class="a-item"
-            @click="clickAction(action, i)"
-          >
-            <div v-if="action.icon" class="a-icon">
-              <component :is="`el-icon-${toLine(action.icon)}`"></component>
-            </div>
-            <div class="a-text">{{ action.text }}</div>
-          </div>
-        </div>
-      </el-scrollbar>
-    </el-tab-pane>
-  </el-tabs>
+          <div v-else class="xs-notice-list__empty" role="status">暂无通知</div>
+        </el-scrollbar>
+      </el-tab-pane>
+    </el-tabs>
+    <div v-else class="xs-notice-list__empty" role="status">暂无通知</div>
+    <div v-if="actions.length" class="xs-notice-list__actions">
+      <button
+        v-for="(action, index) in actions"
+        :key="index"
+        type="button"
+        @click="clickAction(action, index)"
+      >
+        <xs-icon :name="action.icon" />
+        <span>{{ action.text }}</span>
+      </button>
+    </div>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import { PropType } from "vue"
-import { ActionOptions, ListItem, ListOptions } from "./types"
-import { toLine } from "@element-plus-plus/utils"
+import type { PropType } from "vue"
+import { ElTabs, ElTabPane, ElScrollbar, ElAvatar, ElTag } from "element-plus"
+import type { ActionOptions, ListItem, ListOptions } from "./types"
+import XsIcon from "../internal/Icon.vue"
 
-const props = defineProps({
-  list: {
-    type: Array as PropType<ListOptions[]>,
-    required: true
-  },
-  actions: {
-    type: Array as PropType<ActionOptions[]>,
-    default: () => []
-  }
+defineProps({
+  list: { type: Array as PropType<ListOptions[]>, required: true },
+  actions: { type: Array as PropType<ActionOptions[]>, default: () => [] }
 })
 const emits = defineEmits(["clickItem", "clickAction"])
-const clickItem = (item: ListItem, index: number) => {
+const clickItem = (item: ListItem, index: number) =>
   emits("clickItem", { item, index })
-}
-const clickAction = (action: ActionOptions, index: number) => {
+const clickAction = (action: ActionOptions, index: number) =>
   emits("clickAction", { action, index })
-}
 </script>
 
 <style lang="scss" scoped>
-:deep(.el-tabs__nav) {
-  display: flex;
-  width: 100%;
-}
-
-:deep(.el-tabs__item) {
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  text-align: center;
-}
-
-.container {
-  display: flex;
-  align-items: center;
-  padding: 12px 20px;
-  cursor: pointer;
-
-  .avatar {
-    flex: 1;
+.xs-notice-list {
+  min-width: 0;
+  color: var(--el-text-color-primary);
+  font-size: 14px;
+  :deep(.el-tabs__header) {
+    margin: 0;
   }
-
-  &:hover {
-    background-color: var(--el-fill-color-light);
+  :deep(.el-tabs__item) {
+    padding: 0 12px;
   }
-
-  .content {
-    flex: 3;
-
-    &-time {
-      margin-top: 5px;
-      font-size: 12px;
-      color: var(--el-text-color-secondary);
-    }
-
-    &-tit {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+  :deep(.el-scrollbar__view) {
+    min-width: 0;
   }
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--el-border-color-light);
-
-  .a-item {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    height: 50px;
+  button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
-
-    &:nth-child(1) {
-      border-right: 1px solid var(--el-border-color-light);
+    &:hover {
+      background: var(--el-fill-color-light);
     }
-
-    .a-icon {
-      position: relative;
-      top: 2px;
-      margin-right: 4px;
+    &:focus-visible {
+      outline: 2px solid var(--el-color-primary);
+      outline-offset: -2px;
     }
   }
-}
-
-:deep(.el-popper) {
-  padding: 0;
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 12px;
+    text-align: left;
+    & + & {
+      border-top: 1px solid var(--el-border-color-lighter);
+    }
+  }
+  &__avatar {
+    flex-shrink: 0;
+  }
+  &__content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  &__title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    line-height: 1.6;
+    .el-tag {
+      flex-shrink: 0;
+    }
+  }
+  &__description,
+  &__time {
+    display: block;
+    margin-top: 5px;
+    color: var(--el-text-color-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  &__empty {
+    padding: 32px 12px;
+    text-align: center;
+    color: var(--el-text-color-secondary);
+  }
+  &__actions {
+    display: flex;
+    border-top: 1px solid var(--el-border-color-light);
+    button {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 6px;
+      overflow-wrap: anywhere;
+      & + button {
+        border-left: 1px solid var(--el-border-color-light);
+      }
+    }
+  }
 }
 </style>

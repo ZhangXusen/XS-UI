@@ -3,7 +3,7 @@
 通过配置列生成表格，支持单元格编辑、插槽和分页。loading 显式控制请求状态；数据为空时展示空状态。
 
 <ClientOnly>
-  <div class="xs-demo">
+  <div class="xs-demo vp-raw">
   <xs-table
     v-model:current-page="currentPage"
     v-model:page-size="pageSize"

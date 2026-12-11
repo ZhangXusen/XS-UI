@@ -2,7 +2,7 @@
 
 ## 效果
 
-<div class="xs-demo">
+<div class="xs-demo vp-raw">
   <xs-chooseArea  @change="changeArea"></xs-chooseArea>
 </div>
 

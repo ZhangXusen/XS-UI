@@ -1,140 +1,152 @@
-<!--
- * new page
- * @author: ZhangXusen
- * @since: 2022-08-10
- * index.vue
--->
 <template>
-  <div id="calendar"></div>
+  <div ref="container" class="xs-calendar"></div>
 </template>
 
 <script lang="ts" setup>
-import "@fullcalendar/core/vdom" //*解决vite报错
-import { Calendar, EventClickArg } from "@fullcalendar/core"
+import "@fullcalendar/core/vdom"
+import { Calendar } from "@fullcalendar/core"
+import type { CalendarOptions } from "@fullcalendar/core"
+import zhCn from "@fullcalendar/core/locales/zh-cn"
 import daygridPlugin from "@fullcalendar/daygrid"
-import interaction, { DateClickArg } from "@fullcalendar/interaction"
-import { onMounted, PropType, ref, watch } from "vue"
-import { EventItem } from "./types"
+import interaction from "@fullcalendar/interaction"
+import { onBeforeUnmount, onMounted, ref, watch } from "vue"
+import type { PropType } from "vue"
+import type { EventItem } from "./types"
 
 const emits = defineEmits(["dateClick", "eventClick"])
 const props = defineProps({
-  //语言
-  local: {
-    type: String,
-    default: "zh-cn"
-  },
-  //视图模式
-  initialView: {
-    type: String,
-    default: "dayGridMonth"
-  },
-  //按钮文字
+  local: { type: String, default: "zh-cn" },
+  initialView: { type: String, default: "dayGridMonth" },
   buttonText: {
     type: Object,
-    default: () => {
-      return {
-        today: "今天",
-        month: "月",
-        week: "日",
-        prevYear: "上一年",
-        nextYear: "下一年",
-        prev: "上一月",
-        next: "下一月"
-      }
-    }
+    default: () => ({
+      today: "今天",
+      month: "月",
+      week: "周",
+      day: "日",
+      prevYear: "上一年",
+      nextYear: "下一年",
+      prev: "上一月",
+      next: "下一月"
+    })
   },
   headerToolbar: {
     type: Object,
-    default: () => {
-      return {
-        start: "title",
-        center: "",
-        end: "prev today next"
-      }
-    }
+    default: () => ({ start: "title", center: "", end: "prev today next" })
   },
-  footerToolbar: {
-    type: Object,
-    default: () => {
-      return {}
-    }
-  },
-  events: {
-    type: Array as PropType<EventItem[]>,
-    default: () => [
-      {
-        title: "购物",
-        start: "2022-8-1",
-        end: "2022-8-1",
-        editable: true
-      },
-      {
-        title: "玩电脑",
-        start: "2022-8-10",
-        end: "2022-8-11"
-      }
-    ]
-  },
-  displayEventEnd: {
-    type: Boolean,
-    default: true
-  },
-  eventContent: {
-    type: Function
-  }
+  footerToolbar: { type: Object, default: () => ({}) },
+  events: { type: Array as PropType<EventItem[]>, default: () => [] },
+  displayEventEnd: { type: Boolean, default: true },
+  eventContent: { type: Function }
 })
-const calendar = ref<Calendar>()
-const renderCalendar = () => {
-  let el = document.getElementById("calendar")
-  if (el) {
-    calendar.value = new Calendar(el, {
-      //插件
-      plugins: [daygridPlugin, interaction],
-      locale: props.local,
-      initialView: props.initialView,
-      buttonText: props.buttonText,
-      headerToolbar: props.headerToolbar,
-      footerToolbar: props.footerToolbar,
-      displayEventEnd: props.displayEventEnd, //是否显示事情结束时间
-      eventContent: props.eventContent,
-      eventSources: [
-        {
-          events(e, callback) {
-            if (props.events) {
-              callback(props.events)
-            } else callback([])
-          }
-        }
-      ],
-      //日期点击事件
-      dateClick(info: DateClickArg) {
-        // console.log(info);
-        emits("dateClick", info)
-      },
-      eventClick(info: EventClickArg) {
-        console.log(info)
-        emits("eventClick", info)
-      }
-    })
-    calendar.value.render()
-  }
-}
 
+const container = ref<HTMLElement>()
+let calendar: Calendar | undefined
+const options = (): CalendarOptions => ({
+  locale: props.local,
+  buttonText: props.buttonText,
+  headerToolbar: props.headerToolbar,
+  footerToolbar: props.footerToolbar,
+  displayEventEnd: props.displayEventEnd,
+  eventContent: props.eventContent as CalendarOptions["eventContent"]
+})
+
+onMounted(() => {
+  if (!container.value) return
+  calendar = new Calendar(container.value, {
+    plugins: [daygridPlugin, interaction],
+    locales: [zhCn],
+    initialView: props.initialView,
+    height: "auto",
+    ...options(),
+    events: (_info, success) => success(props.events),
+    dateClick: (info) => emits("dateClick", info),
+    eventClick: (info) => emits("eventClick", info)
+  })
+  calendar.render()
+})
+
+// Updating data must preserve the visible month and the existing event handlers.
 watch(
   () => props.events,
-  () => {
-    renderCalendar()
-  },
+  () => calendar?.refetchEvents(),
   { deep: true }
 )
-onMounted(() => {
-  renderCalendar()
+watch(options, (value) => calendar?.resetOptions(value, true), { deep: true })
+watch(
+  () => props.initialView,
+  (value) => calendar?.changeView(value)
+)
+onBeforeUnmount(() => {
+  calendar?.destroy()
+  calendar = undefined
 })
 </script>
 
 <style lang="scss" scoped>
-svg {
-  width: 1.5em;
-  height: 1.5em;
+.xs-calendar {
+  min-width: 0;
+  color: var(--el-text-color-primary);
+  font-size: 14px;
+  --fc-border-color: var(--el-border-color-light, #e4e7ed);
+  --fc-page-bg-color: var(--el-bg-color, #fff);
+  --fc-neutral-bg-color: var(--el-fill-color-light, #f5f7fa);
+  --fc-neutral-text-color: var(--el-text-color-secondary, #909399);
+  --fc-today-bg-color: var(--el-color-primary-light-9, #ecf5ff);
+  --fc-button-text-color: var(--el-bg-color, #fff);
+  --fc-event-text-color: var(--el-bg-color, #fff);
+  --fc-button-bg-color: var(--el-color-primary, #409eff);
+  --fc-button-border-color: var(--el-color-primary, #409eff);
+  --fc-button-hover-bg-color: var(--el-color-primary-dark-2, #337ecc);
+  --fc-button-hover-border-color: var(--el-color-primary-dark-2, #337ecc);
+  --fc-button-active-bg-color: var(--el-color-primary-dark-2, #337ecc);
+  --fc-button-active-border-color: var(--el-color-primary-dark-2, #337ecc);
+  --fc-event-bg-color: var(--el-color-primary, #409eff);
+  --fc-event-border-color: var(--el-color-primary, #409eff);
+
+  :deep(.fc-toolbar) {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  :deep(.fc-toolbar-title) {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  :deep(.fc-button) {
+    font-size: 13px;
+  }
+  :deep(.fc-daygrid-day-number),
+  :deep(.fc-col-header-cell-cushion) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :deep(.fc-daygrid-day-frame) {
+    min-height: 64px;
+  }
+  :deep(.fc-daygrid-event) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :deep(.fc-day-other .fc-daygrid-day-top) {
+    opacity: 0.6;
+  }
+}
+@media (max-width: 480px) {
+  .xs-calendar {
+    font-size: 12px;
+    :deep(.fc-toolbar-title) {
+      font-size: 18px;
+    }
+    :deep(.fc-daygrid-day-frame) {
+      min-height: 56px;
+    }
+    :deep(.fc-daygrid-day-number) {
+      padding: 4px 2px;
+    }
+    :deep(.fc-col-header-cell-cushion) {
+      padding: 4px 0;
+    }
+  }
 }
 </style>

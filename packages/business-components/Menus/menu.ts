@@ -1,7 +1,7 @@
 import { defineComponent, h, useAttrs } from "vue"
 import type { PropType, VNode } from "vue"
 import type { MenuItem } from "./types"
-import * as Icons from "@element-plus/icons-vue"
+import XsIcon from "../internal/Icon.vue"
 import { ElMenu, ElMenuItem, ElSubMenu } from "element-plus"
 
 export default defineComponent({
@@ -14,10 +14,7 @@ export default defineComponent({
   setup(props) {
     const attrs = useAttrs()
     const title = (item: MenuItem) => {
-      const Icon = item.icon
-        ? Icons[item.icon as keyof typeof Icons]
-        : undefined
-      return [Icon ? h(Icon) : null, h("span", item.name)]
+      return [h(XsIcon, { name: item.icon }), h("span", item.name)]
     }
     const renderMenu = (items: MenuItem[]): VNode[] =>
       items.map((item) => {

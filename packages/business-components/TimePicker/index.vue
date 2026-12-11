@@ -1,6 +1,6 @@
 <template>
-  <div style="display: flex">
-    <div style="margin-right: 10px">
+  <div class="xs-time-picker">
+    <div>
       <el-time-select
         v-model="startTime"
         :max-time="endTime"
@@ -84,4 +84,17 @@ watch(
 )
 </script>
 
-<style></style>
+<style scoped>
+.xs-time-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.xs-time-picker > div {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.xs-time-picker :deep(.el-select) {
+  width: 100%;
+}
+</style>

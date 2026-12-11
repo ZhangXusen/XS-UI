@@ -2,7 +2,7 @@
 
 ## 效果
 
-<div class="xs-demo">
+<div class="xs-demo vp-raw">
    <xs-form
     ref="form"
     label-width="100px"

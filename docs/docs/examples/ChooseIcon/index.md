@@ -3,7 +3,7 @@
 按名称搜索 Element Plus 图标，支持 Tab 聚焦、Enter / 空格选择。复制成功后关闭弹窗；失败时保留弹窗并提示重试。
 
 <ClientOnly>
-  <div class="xs-demo">
+  <div class="xs-demo vp-raw">
   <xs-chooseIcon v-model:visible="visible" @select="handleSelect" />
   <p v-if="selected">已选择：{{ selected }}</p>
   </div>

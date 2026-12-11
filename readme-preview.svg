@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 450" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">XS-UI 组件能力示意</title>
+  <desc id="desc">展示可编辑表格、图标搜索与动态进度，属于功能示意，并非运行截图。</desc>
+  <rect width="1080" height="450" rx="20" fill="#F5F8FF"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="42" y="58" fill="#2563EB" font-size="15" font-weight="700" letter-spacing="2">XS-UI / COMPONENTS</text>
+    <text x="42" y="101" fill="#172B4D" font-size="30" font-weight="700">从配置到交互，少写一些重复代码。</text>
+    <text x="42" y="132" fill="#64748B" font-size="15">Vue 3 + TypeScript + Element Plus · 组件能力示意</text>
+    <rect x="42" y="166" width="574" height="240" rx="12" fill="white" stroke="#DFE7F4"/>
+    <text x="64" y="198" fill="#172B4D" font-size="16" font-weight="650">配置表格</text>
+    <text x="64" y="222" fill="#64748B" font-size="12">编辑 · 插槽 · 分页 · 独立加载状态</text>
+    <path d="M42 240H616M42 281H616M42 332H616" stroke="#E8EDF6"/>
+    <path d="M43 241H615V281H43Z" fill="#F8FAFC"/>
+    <text x="64" y="266" fill="#64748B" font-size="13">组件名称</text>
+    <text x="300" y="266" fill="#64748B" font-size="13">状态</text>
+    <text x="64" y="312" fill="#172B4D" font-size="14">ChooseIcon</text>
+    <text x="300" y="312" fill="#16A34A" font-size="13">可搜索</text>
+    <rect x="56" y="344" width="214" height="34" rx="5" fill="white" stroke="#2563EB"/>
+    <text x="67" y="366" fill="#172B4D" font-size="14">Progress</text>
+    <path d="m286 361 5 5 9-11" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="320" y="366" fill="#64748B" font-size="13">取消还原，确认提交</text>
+    <rect x="638" y="166" width="400" height="154" rx="12" fill="white" stroke="#DFE7F4"/>
+    <text x="660" y="198" fill="#172B4D" font-size="16" font-weight="650">图标选择</text>
+    <rect x="660" y="214" width="356" height="31" rx="5" fill="#F8FAFC" stroke="#DFE7F4"/>
+    <circle cx="676" cy="228" r="4" stroke="#94A3B8" stroke-width="1.5"/>
+    <path d="m679 231 3 3" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="693" y="234" fill="#94A3B8" font-size="12">搜索名称，选择并复制代码</text>
+    <g stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M677 262V280M668 271H686M734 262V280M725 271H743" />
+      <circle cx="792" cy="271" r="9"/><path d="m799 278 6 6M845 264l8 8-8 8M902 279l7-7-7-7M958 267l8 9 8-9"/>
+    </g>
+    <text x="668" y="302" fill="#64748B" font-size="11">Add</text>
+    <text x="717" y="302" fill="#64748B" font-size="11">Plus</text>
+    <text x="773" y="302" fill="#64748B" font-size="11">Search</text>
+    <text x="830" y="302" fill="#64748B" font-size="11">Right</text>
+    <text x="892" y="302" fill="#64748B" font-size="11">Arrow</text>
+    <text x="951" y="302" fill="#64748B" font-size="11">Down</text>
+    <rect x="638" y="338" width="400" height="68" rx="12" fill="white" stroke="#DFE7F4"/>
+    <text x="660" y="365" fill="#172B4D" font-size="14" font-weight="650">动态进度</text>
+    <text x="982" y="365" fill="#2563EB" font-size="13">68%</text>
+    <rect x="660" y="380" width="356" height="7" rx="3.5" fill="#EDF2FA"/>
+    <rect x="660" y="380" width="242" height="7" rx="3.5" fill="#2563EB"/>
+  </g>
+</svg>

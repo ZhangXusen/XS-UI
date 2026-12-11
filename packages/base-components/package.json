@@ -2,8 +2,11 @@
   "name": "@element-plus-plus/base-components",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {},
+  "peerDependencies": {
+    "vue": "^3.3.4"
+  },
   "dependencies": {
     "@element-plus-plus/utils": "workspace:*",
     "@fortawesome/fontawesome-svg-core": "^6.4.2",

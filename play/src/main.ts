@@ -27,6 +27,9 @@ const app = createApp(App)
 //全局注册图标 牺牲性能
 for (const i in Icons) {
   app.component(`el-icon-${toLine(i)}`, (Icons as any)[i])
+  if (toLine(i) !== i.toLowerCase()) {
+    app.component(`el-icon-${i.toLowerCase()}`, (Icons as any)[i])
+  }
   // console.log((Icons as any) [i]);
 }
 // import "../lib/style.css";

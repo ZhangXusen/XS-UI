@@ -1,48 +1,33 @@
 # 安装
 
-## 简要介绍
+XS-UI 提供基于 Element Plus 的业务组件，以及持续开发中的基础组件。项目名称为 XS-UI，历史 npm 包名为 `elements-plus-plus`。
 
-- 该组件库采用 `Vue3` + `TypeScript` + `Vite` + `SASS`+ `Element-Plus` 实现！
-- 涵盖 10+常用基础组件，基于 Element-Plus 封装 12+业务组件
-- 开箱即用！
+## 已发布版本
 
-## 环境支持
+在 Vue 3 项目中安装：
 
-由于 Vue 3 不再支持 IE11，该组件库也不再支持 IE11 浏览器。
-
-## 版本
-
-本组件库目前还在开发迭代中
-
-## 使用包管理器
-
-建议您使用包管理器 (NPM, Yarn, pnpm) 安装 Element-Plus-Plus, 然后您就可以使用打包工具，例如 Vite 和 webpack
-
-# 选择一个你喜欢的包管理器
-
-## NPM
-
-```shell
-$ npm install element-plus-plus --save
+```bash
+pnpm add elements-plus-plus element-plus
+# 或 npm install elements-plus-plus element-plus
 ```
 
-## Yarn
+npm 发布版本与 main 分支可能不同。搜索图标、动态进度和表格修复等改进以仓库源码为准，发布后才能通过 npm 获取。
 
-```sh
-$ yarn add element-plus-plus
+## 源码开发
+
+推荐 Node.js 22 LTS 和 pnpm 9.15.9。
+
+```bash
+git clone https://github.com/ZhangXusen/XS-UI.git
+cd XS-UI
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## pnpm
+- `pnpm dev`：启动本地组件预览，默认端口 8080。
+- `pnpm docs:dev`：启动文档。
+- `pnpm test`：运行回归测试。
+- `pnpm build`、`pnpm docs:build`：构建预览和文档。
 
-```sh
-$ pnpm install element-plus-plus
-```
-
-## 使用方式
-
-- 全局引入并注册所有组件
-- 按需引入并注册部分组件
-
-## 浏览器直接引入
-
-暂未提供支持
+源码使用 pnpm workspace；业务组件入口为 `@element-plus-plus/business-components`。浏览器支持跟随 Vue 3 和 Element Plus，IE11 不受支持。

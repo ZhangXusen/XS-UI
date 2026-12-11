@@ -5,11 +5,11 @@ title: XS-UI
 titleTemplate: XS-UI Components Library
 
 hero:
-  name: Vue-XS-UI
-  text: XS UI组件库
-  tagline: 一个基于 Vue3 + TS + Vite 开发的高扩展，便捷使用的组件库
+  name: XS-UI
+  text: 让常用业务组件更易用
+  tagline: 基于 Vue 3、TypeScript 与 Element Plus，封装表格、表单、图标选择等常见交互。
   image:
-    src: ./amazing-logo.svg
+    src: /xs-ui-logo.svg
     alt: XS-UI
   actions:
     - theme: brand
@@ -22,11 +22,11 @@ hero:
 features:
   - icon: ⚡️
     title: 化繁为简
-    details: 支持按需引入和全量引入，用法简单，只需JSON配置即可使用。
+    details: 通过配置生成表格列和表单字段，减少重复的业务交互代码。
   - icon: 🖖
     title: 高扩展性
-    details: 全新api设计，支持高度自定义
+    details: 通过插槽、事件与属性透传扩展组件，接入自己的业务逻辑。
   - icon: 🛠️
     title: 开箱即用
-    details: 涵盖10+常用基础组件，12+业务组件
+    details: 提供 13 个业务组件，配套源码示例、在线文档与回归测试。
 ---

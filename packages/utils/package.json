@@ -4,6 +4,10 @@
   "description": "",
   "main": "index.ts",
   "scripts": {},
+  "peerDependencies": {
+    "vue": "^3.3.4",
+    "element-plus": "^2.4.0"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC"

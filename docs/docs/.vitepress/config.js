@@ -3,19 +3,12 @@ import {
   containerPreview
 } from "@vitepress-demo-preview/plugin"
 import { defineConfig } from "vitepress"
+import vueJsx from "@vitejs/plugin-vue-jsx"
 export default defineConfig({
   title: "XS-UI",
   description: "一个高扩展，便捷使用的二次封装化组件库",
   vite: {
-    plugins: [
-      // VueMacros.vite({
-      // 	setupComponent: false,
-      // 	setupSFC: false,
-      // 	plugins: {
-      // 		vueJsx: vueJsx(),
-      // 	},
-      // }),
-    ]
+    plugins: [vueJsx()]
   },
   head: [
     [
@@ -23,7 +16,7 @@ export default defineConfig({
       {
         rel: "icon",
         type: "image/svg+xml",
-        href: "https://cn.vitejs.dev/viteconf.svg"
+        href: "/XS-UI/xs-ui-logo.svg"
       }
     ]
   ],
@@ -37,7 +30,7 @@ export default defineConfig({
   appearance: true,
   themeConfig: {
     siteTitle: "XS-UI",
-    logo: "/amazing-icon.svg",
+    logo: "/xs-ui-logo.svg",
     nav: [
       {
         text: "指南",
@@ -49,7 +42,7 @@ export default defineConfig({
       },
       {
         text: "基础组件",
-        link: "/components/ChooseIcon/"
+        link: "https://github.com/ZhangXusen/XS-UI/tree/main/packages/base-components"
       },
       {
         text: "链接",
@@ -158,22 +151,11 @@ export default defineConfig({
             }
           ]
         }
-      ],
-      "/components/": [
-        {
-          text: "基础组件",
-          items: [
-            {
-              text: "图标选择器",
-              link: "/components/ChooseIcon/"
-            }
-          ]
-        }
       ]
     },
     footer: {
-      message: "Released under the MIT License.",
-      copyright: "Copyright © 2019-present Evan You"
+      message: "基于 Vue 3 与 Element Plus 的业务组件库",
+      copyright: "Copyright © ZhangXusen"
     }
   }
 })

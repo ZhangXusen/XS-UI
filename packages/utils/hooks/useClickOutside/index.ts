@@ -10,7 +10,7 @@ import { onMounted, onUnmounted, type Ref } from "vue"
  */
 export const useClickOutside = (
   elementRef: Ref<undefined | HTMLElement>,
-  cb: (e) => void
+  cb: (e: MouseEvent) => void
 ) => {
   const handler = (e: MouseEvent) => {
     if (elementRef.value && e.target) {

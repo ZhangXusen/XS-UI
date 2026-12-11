@@ -1,160 +1,136 @@
-# 用法
+# Table 配置表格
 
-## 效果
+通过配置列生成表格，支持单元格编辑、插槽和分页。loading 显式控制请求状态；数据为空时展示空状态。
 
-因为表格数据需要 Mock，所以只能贴上截图
-![Table](/public/table.png)
+<ClientOnly>
+  <xs-table
+    v-model:current-page="currentPage"
+    v-model:page-size="pageSize"
+    :options="columns"
+    :data="rows"
+    :loading="loading"
+    :total="rows.length"
+    pagination
+    @check="save"
+  />
+  <el-button @click="loading = !loading">切换加载状态</el-button>
+  <p v-if="saved">最近保存：{{ saved }}</p>
+</ClientOnly>
+
+<script setup>
+import { ref } from "vue"
+const loading = ref(false)
+const currentPage = ref(1)
+const pageSize = ref(10)
+const saved = ref("")
+const rows = ref([
+  { id: 1, name: "XS-UI", description: "配置表格与表单" },
+  { id: 2, name: "ChooseIcon", description: "搜索、选择与复制图标" }
+])
+const columns = [
+  { label: "组件", prop: "name", editable: true },
+  { label: "说明", prop: "description", editable: true }
+]
+const save = ({ row }) => {
+  saved.value = row.name
+  rows.value = rows.value.map((item) =>
+    item.id === row.id ? { ...item, name: row.name, description: row.description } : item
+  )
+}
+</script>
 
 ## 代码示例
 
-```js
-
-<template>
-  <Table
-    pagination
-    :total="total"
-    paginationAlign="center"
-    @size-change="sizeChange"
-    @current-change="currentChange"
-    :data="tableData"
-    :options="options"
-    elementLoadingText="加载中"
-    :element-loading-icon="svg"
-    element-loading-svg-view-box="-10, -10, 50, 50"
-    element-loading-background="rgba(0,0,0,.5)"
-    @close="close"
-    isEditRow
-    v-model:editRawIndex="editRowIndex"
-  >
-    <!-- 自定义日期slot -->
-    <template #date="{ scope }">
-      <el-icon-timer></el-icon-timer>
-      {{ scope.row.date }}
-    </template>
-    <!-- 自定义姓名插槽 -->
-    <template #name="{ scope }">
-      <el-popover effect="light" trigger="hover" placement="top" width="auto">
-        <template #default>
-          <div>name: {{ scope.row.name }}</div>
-          <div>address: {{ scope.row.address }}</div>
-        </template>
-        <template #reference>
-          <el-tag>{{ scope.row.name }}</el-tag>
-        </template>
-      </el-popover>
-    </template>
-    <!-- 自定义编辑状态的√,×部分 -->
-    <template #editCell>
-      <div style="display: flex; margin-left: 5px; align-items: center">
-        <el-button size="small">取消</el-button>
-        <el-button size="small" type="primary">确定</el-button>
-      </div>
-    </template>
-
-    <template #action="scope">
-      <el-button type="primary" @click="edit(scope)">编辑</el-button>
-      <el-button type="danger">删除</el-button>
-    </template>
-    <template #editRow="scope">
-      <el-button type="primary" @click="sure(scope)">确认</el-button>
-      <el-button type="danger">取消</el-button>
-    </template>
-  </Table>
-</template>
-
+```vue
 <script setup lang="ts">
-import { ref } from "@vue/reactivity";
-import { onMounted } from "@vue/runtime-core";
-import Table from "../../components/Table/index.vue";
-import { TableOptions } from "../../components/Table/types";
-import axios from "axios";
-const tableData = ref([]);
+import { ref } from "vue"
+import { XsTable } from "@element-plus-plus/business-components"
+import type {
+  TableOptions,
+  TableRow
+} from "@element-plus-plus/business-components"
 
-const options: TableOptions[] = [
-  {
-    label: "日期",
-    prop: "date",
-    align: "center",
-    slot: "date",
-    editable: true,
-  },
-  {
-    label: "姓名",
-    prop: "name",
-    align: "center",
-    slot: "name",
-  },
-  {
-    label: "地址",
-    prop: "address",
-    align: "center",
-    editable: true,
-  },
-  {
-    label: "操作",
-    align: "center",
-    action: true,
-    prop: "edit",
-  },
-];
-const current = ref<number>(1);
-const pageSize = ref<number>(10);
-const total = ref<number>(0);
-const edit = (scope: any) => {
-  // console.log(scope);
-  editRowIndex.value = "edit"; //区分点击的是哪个按钮
-};
-const getData = () => {
-  axios
-    .post("/api/list", {
-      current: current.value,
-      pageSize: pageSize.value,
-    })
-    .then((res: any) => {
-      // console.log(res.data);
-      tableData.value = res.data.data.rows;
-      total.value = res.data.data.total;
-    });
-};
-onMounted(() => {
-  getData();
-});
-const editRowIndex = ref<string>("edit");
-const svg = `
-        <path class="path" d="
-          M 30 15
-          L 28 17
-          M 25.61 25.61
-          A 15 15, 0, 0, 1, 15 30
-          A 15 15, 0, 1, 1, 27.99 7.5
-          L 15 15
-        " style="stroke-width: 4px; fill: rgba(0, 0, 0, 0)"/>
-      `;
+const loading = ref(false)
+const currentPage = ref(1)
+const pageSize = ref(10)
+const rows = ref([{ id: 1, name: "XS-UI", description: "业务组件" }])
+const columns: TableOptions[] = [
+  { label: "组件", prop: "name", editable: true },
+  { label: "说明", prop: "description", slot: "description" }
+]
 
-//点√
-const sure = (scope: any) => {
-  console.log(scope);
-};
-// 点×
-const close = (scope: any) => {
-  console.log(scope);
-};
-
-const sizeChange = (val: number) => {
-  pageSize.value = val;
-  getData();
-};
-const currentChange = (val: number) => {
-  current.value = val;
-  getData();
-};
+const save = ({ row }: { row: TableRow }) => {
+  // 这里可请求保存接口，成功后按稳定 id 同步父组件数据。
+  rows.value = rows.value.map((item) =>
+    item.id === row.id ? { ...item, name: String(row.name) } : item
+  )
+}
 </script>
 
-<style scoped lang="scss">
-svg {
-  position: relative;
-  top: 3px;
-}
-</style>
-
+<template>
+  <XsTable
+    v-model:current-page="currentPage"
+    v-model:page-size="pageSize"
+    :options="columns"
+    :data="rows"
+    :loading="loading"
+    :total="rows.length"
+    pagination
+    @check="save"
+  >
+    <template #description="{ scope }">
+      <el-tag>{{ scope.row.description }}</el-tag>
+    </template>
+  </XsTable>
+</template>
 ```
+
+## 常用属性
+
+| 属性                                  | 说明                                | 默认值           |
+| ------------------------------------- | ----------------------------------- | ---------------- |
+| options                               | 列配置，类型为 TableOptions[]       | 必填             |
+| data                                  | 行数据，组件编辑其内部副本          | 必填             |
+| loading                               | 是否显示加载遮罩                    | false            |
+| currentPage / v-model:current-page    | 当前页码                            | 1                |
+| pageSize / v-model:page-size          | 每页条数                            | 10               |
+| total                                 | 数据总数                            | 0                |
+| pageSizes                             | 每页条数选项                        | [10, 20, 30, 40] |
+| pagination                            | 是否显示分页                        | false            |
+| paginationAlign                       | 分页对齐方式：left / center / right | left             |
+| editIcon                              | 编辑按钮图标名称，例如 Edit 或 edit | edit             |
+| isEditRow                             | 启用原有行编辑交互                  | false            |
+| editRowIndex / v-model:edit-row-index | 行编辑按钮标识，清空时退出编辑      | ""               |
+
+其他属性透传至 Element Plus Table。原有加载文案、背景、spinner、svg 和 svg-view-box 属性继续可用。
+
+## 列配置
+
+| 字段     | 说明                               |
+| -------- | ---------------------------------- |
+| label    | 表头名称                           |
+| prop     | 行数据字段；操作列可以省略         |
+| width    | 列宽，string 或 number             |
+| align    | left / center / right              |
+| slot     | 自定义单元格插槽名                 |
+| editable | 是否启用单元格编辑                 |
+| action   | 是否为操作列；不配置时不显示额外列 |
+
+## 事件与插槽
+
+- check(scope)：确认单元格编辑，scope.row 为编辑后的内部副本，父组件负责保存。
+- close(scope)：取消编辑，先恢复原值，再通知父组件。
+- size-change(value) / current-change(value)：分页变化；同时发出对应的 v-model 更新事件。
+- editCell 插槽接收 { scope, confirm, cancel }，自定义按钮可以调用这两个函数。
+- action / editRow 插槽接收 { scope }，用于原有行操作区域。
+
+```vue
+<template #editCell="{ confirm, cancel }">
+  <el-button size="small" @click.stop="cancel()">取消</el-button>
+  <el-button size="small" type="primary" @click.stop="confirm()">
+    确定
+  </el-button>
+</template>
+```
+
+分页只通知参数变化，不自动切片或请求接口。加载状态需要调用方在请求前后更新。更新 data 会重新同步内部副本并退出编辑。

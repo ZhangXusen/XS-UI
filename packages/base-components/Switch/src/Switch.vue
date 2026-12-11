@@ -21,8 +21,14 @@
       type="checkbox"
       role="switch"
       :name="name"
+      :id="id"
       :disabled="disabled"
-      @keydown.enter="switchValue"
+      :checked="checked"
+      :aria-checked="checked"
+      v-bind="$attrs"
+      @click.stop=""
+      @change="switchValue"
+      @keydown.enter.prevent="switchValue"
       ref="inputRef"
     />
     <div class="xs-switch__core">
@@ -40,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue"
+import { computed, ref, watch } from "vue"
 import type { SwitchEmits, SwitchProps } from "./type"
 defineOptions({ name: "XsSwitch", inheritAttrs: false })
 const props = withDefaults(defineProps<SwitchProps>(), {
@@ -59,12 +65,6 @@ const switchValue = () => {
   emits("update:modelValue", newVal)
   emits("change", newVal)
 }
-onMounted(() => {
-  inputRef.value!.checked = checked.value
-})
-watch(checked, (newVal) => {
-  inputRef.value!.checked = newVal
-})
 watch(
   () => props.modelValue,
   (newVal) => {
@@ -168,7 +168,7 @@ watch(
   }
 
   &.is-checked {
-    .xs-switch__core .xs-switch-core-action {
+    .xs-switch__core .xs-switch__core-action {
       left: calc(100% - 13px);
       color: var(--xs-switch-on-color);
     }

@@ -4,6 +4,9 @@
   "description": "",
   "main": "index.ts",
   "scripts": {},
+  "peerDependencies": {
+    "vue": "^3.3.4"
+  },
   "dependencies": {
     "@element-plus/icons-vue": "^2.1.0",
     "wangeditor": "^4.7.15",

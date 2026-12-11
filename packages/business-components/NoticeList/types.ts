@@ -4,6 +4,7 @@ export interface ListItem {
   desc?: string
   time?: string
   tags?: string
+  tag?: string
   tagType?: "" | "success" | "info" | "warning" | "danger"
 }
 

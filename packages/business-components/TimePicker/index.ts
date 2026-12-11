@@ -6,4 +6,4 @@ export default {
     app.component("xs-timePicker", TimePicker)
   }
 }
-export const XsTimePicker = TimePicker
+export { default as XsTimePicker } from "./index.vue"

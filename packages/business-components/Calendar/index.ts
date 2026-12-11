@@ -6,5 +6,5 @@ export default {
     app.component("xs-calendar", Calendar)
   }
 }
-export const XsCalendar = Calendar
+export { default as XsCalendar } from "./src/index.vue"
 export * from "./src/types"

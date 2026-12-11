@@ -6,4 +6,4 @@ export default {
     app.component("xs-notification", Notification)
   }
 }
-export const XsNotification = Notification
+export { default as XsNotification } from "./index.vue"

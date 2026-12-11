@@ -50,25 +50,25 @@ const props = defineProps({
     required: true
   },
   onChange: {
-    type: Function
+    type: Function as PropType<(...args: any[]) => void>
   },
   beforeUpload: {
-    type: Function
+    type: Function as PropType<(...args: any[]) => void>
   },
   onPreview: {
-    type: Function
+    type: Function as PropType<(...args: any[]) => void>
   },
   onRemove: {
-    type: Function
+    type: Function as PropType<(...args: any[]) => void>
   },
   beforeRemove: {
-    type: Function
+    type: Function as PropType<(...args: any[]) => void>
   },
   onSuccess: {
-    type: Function
+    type: Function as PropType<(...args: any[]) => void>
   },
   onExceed: {
-    type: Function
+    type: Function as PropType<(...args: any[]) => void>
   },
   isScroll: {
     type: Boolean,

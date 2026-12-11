@@ -1,78 +1,50 @@
-# 菜单
+# Calendar 日历
 
-## 效果
+基于 FullCalendar 展示月视图与日程，支持日期点击和事件点击。示例使用当前月份，点击空白日期可以添加一条本地日程。
 
-<div style="padding:1em; border:1px solid #ccc;border-radius:10px;margin-top:20px;">
-    <xs-calendar
-    :events="events"
-    @date-click="dateClick"
-    @event-click="eventClick"
-    :event-content="eventContent"
-  ></xs-calendar>
+<ClientOnly>
+<div class="xs-demo">
+  <xs-calendar :events="events" @date-click="addEvent" @event-click="selectEvent" />
+  <p role="status">{{ feedback }}</p>
 </div>
+</ClientOnly>
+
+<script setup>
+import { ref } from "vue"
+const now = new Date()
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
+const events = ref([{ title: "开始使用 XS-UI", start: today }])
+const feedback = ref("点击日期添加日程，点击日程查看反馈。")
+const addEvent = (info) => {
+  events.value = [...events.value, { title: "新的日程", start: info.dateStr }]
+  feedback.value = `已添加日程：${info.dateStr}`
+}
+const selectEvent = (info) => { feedback.value = `已选择：${info.event.title}` }
+</script>
 
 ## 代码示例
 
-```js
-<template>
-  <Calendar
-    :events="events"
-    @date-click="dateClick"
-    @event-click="eventClick"
-    :event-content="eventContent"
-  ></Calendar>
-</template>
-
+```vue
 <script setup lang="ts">
-import { EventClickArg, EventContentArg } from "@fullcalendar/core";
-import { DateClickArg } from "@fullcalendar/interaction";
-import { ref } from "@vue/reactivity";
-let events = ref<EventItem[]>([
-  {
-    title: "购物",
-    start: "2022-8-1",
-    end: "2022-8-1",
-    editable: true,
-  },
-  {
-    title: "玩电脑",
-    start: "2023-3-28",
-    end: "2023-4-11",
-  },
-]);
-const dateClick = (info: DateClickArg) => {
-  // console.log(info);//每一格的信息
-  events.value.push({
-    title: "学习",
-    start: info.dateStr + "12:00",
-    end: info.dateStr + "18:00",
-  });
-};
-const eventClick = (info: EventClickArg) => {
-  console.log(info); //每一格的信息
-};
-//自定义单元格内容
-const eventContent = (arg: EventContentArg) => {
-  let el = document.getElementById("div");
-  let timeTextArr = arg.timeText.split("-");
+import { ref } from "vue"
+import { XsCalendar } from "elements-plus-plus"
 
-  let start = timeTextArr[0]
-    .replace("上午", "")
-    .replace("下午", "")
-    .replace("时", "");
-  let end = timeTextArr[1]
-    .replace("上午", "")
-    .replace("下午", "")
-    .replace("时", "");
-  el.innerHTML = `
-            111
-            <div> 开始时间:${start}</div>
-            <div>结束时间:${end}</div>
-            <div>标题:${arg.event._def.title}</div>
-        `;
-  console.log(arg);
-  return { domNodes: [el] };
-};
+const events = ref([{ title: "项目讨论", start: "2026-12-11" }])
 </script>
 
+<template>
+  <XsCalendar :events="events" />
+</template>
 ```
+
+## 常用属性与事件
+
+| 名称 | 说明 | 默认值 |
+| --- | --- | --- |
+| events | 日程数组，包含 title、start 等字段 | 内置示例日程 |
+| local | 日历语言 | zh-cn |
+| initialView | 初始视图 | dayGridMonth |
+| buttonText | 工具栏按钮文字 | 内置中文文案 |
+| headerToolbar | 顶部工具栏布局 | 标题与上一月 / 今天 / 下一月 |
+| dateClick | 点击日期，返回 FullCalendar 日期信息 | — |
+| eventClick | 点击事件，返回 FullCalendar 事件信息 | — |

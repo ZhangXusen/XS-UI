@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { flushPromises, mount } from "@vue/test-utils"
 import ElementPlus, { ElPagination, ElTable, ElTableColumn } from "element-plus"
@@ -13,17 +13,36 @@ const columns: TableOptions[] = [
   { label: "地址", prop: "address", editable: true }
 ]
 const rows = [{ name: "原始姓名", address: "原始地址" }]
-const mountTable = (props = {}) =>
-  mount(Table, {
+const mountedTables: { unmount: () => void }[] = []
+const mountTable = (props = {}) => {
+  const wrapper = mount(Table, {
     attachTo: document.body,
     props: { options: columns, data: rows, ...props },
     global: { plugins: [ElementPlus] }
   })
+  mountedTables.push(wrapper)
+  return wrapper
+}
 
 describe("Table", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "requestAnimationFrame",
+        "cancelAnimationFrame"
+      ]
+    })
+  })
   afterEach(async () => {
-    // 等待 Element Plus 内部的布局 debounce 完成，避免跨测试遗留任务。
-    await new Promise((resolve) => setTimeout(resolve, 80))
+    // 排空布局任务后卸载，再取消卸载期间产生的任务，避免越过 jsdom 生命周期。
+    await flushPromises()
+    await vi.runOnlyPendingTimersAsync()
+    for (const wrapper of mountedTables.splice(0)) wrapper.unmount()
+    await flushPromises()
+    vi.clearAllTimers()
+    vi.useRealTimers()
   })
   it("空数据展示空状态，加载和分页由各自属性控制", async () => {
     const wrapper = mountTable({ data: [], pagination: true })

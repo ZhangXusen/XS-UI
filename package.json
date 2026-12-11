@@ -1,6 +1,7 @@
 {
   "name": "elements-plus-plus",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "private": true,
   "homepage": "https://zhangxusen.github.io/XS-UI/",
   "packageManager": "pnpm@9.15.9",
   "workspaces": [
@@ -21,8 +22,10 @@
     "docs:preview": "pnpm --filter elements-plus-plus-docs docs:preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build:components": "node ./command/build.js",
-    "lib": "npm run build:components && cp package.json",
+    "build:components": "node ./command/build.mjs",
+    "lib": "npm run build:components",
+    "typecheck:lib": "vue-tsc -p tsconfig.lib.json --noEmit --emitDeclarationOnly false",
+    "release:check": "npm run build:components && npm pack ./lib --dry-run",
     "prettier": "prettier --write .",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",

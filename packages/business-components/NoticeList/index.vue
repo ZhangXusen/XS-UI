@@ -59,16 +59,16 @@ import { toLine } from "@element-plus-plus/utils"
 
 const props = defineProps({
   list: {
-    type: Array as PropType<ListItem[]>,
+    type: Array as PropType<ListOptions[]>,
     required: true
   },
   actions: {
-    type: Array as unknown as PropType<ActionOptions>,
+    type: Array as PropType<ActionOptions[]>,
     default: () => []
   }
 })
 const emits = defineEmits(["clickItem", "clickAction"])
-const clickItem = (item: ListOptions, index: number) => {
+const clickItem = (item: ListItem, index: number) => {
   emits("clickItem", { item, index })
 }
 const clickAction = (action: ActionOptions, index: number) => {
@@ -100,7 +100,7 @@ const clickAction = (action: ActionOptions, index: number) => {
   }
 
   &:hover {
-    background-color: #e6f6ff;
+    background-color: var(--el-fill-color-light);
   }
 
   .content {
@@ -109,7 +109,7 @@ const clickAction = (action: ActionOptions, index: number) => {
     &-time {
       margin-top: 5px;
       font-size: 12px;
-      color: #999;
+      color: var(--el-text-color-secondary);
     }
 
     &-tit {
@@ -124,7 +124,7 @@ const clickAction = (action: ActionOptions, index: number) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--el-border-color-light);
 
   .a-item {
     display: flex;
@@ -135,7 +135,7 @@ const clickAction = (action: ActionOptions, index: number) => {
     cursor: pointer;
 
     &:nth-child(1) {
-      border-right: 1px solid #eee;
+      border-right: 1px solid var(--el-border-color-light);
     }
 
     .a-icon {

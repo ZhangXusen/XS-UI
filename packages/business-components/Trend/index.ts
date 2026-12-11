@@ -6,4 +6,4 @@ export default {
     app.component("xs-trend", Trend)
   }
 }
-export const XSTrend = Trend
+export { default as XSTrend } from "./index.vue"

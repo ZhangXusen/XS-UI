@@ -1,4 +1,4 @@
-# 用法
+# Trend 趋势指示
 
  <div class="trends">
     <xs-trend color="blue"> </xs-trend>

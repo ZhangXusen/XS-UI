@@ -6,4 +6,4 @@ export default {
     app.component("xs-chooseIcon", chooseIcon)
   }
 }
-export const XsChooseIcon = chooseIcon
+export { default as XsChooseIcon } from "./src/index.vue"

@@ -1,10 +1,8 @@
-# 通知菜单
+# Notification 通知入口
 
 ## 效果
 
-<div style="padding:1em; border:1px solid #ccc;
-border-radius:10px;
-margin-top:20px;">
+<div class="xs-demo">
     <xs-notification :value="55" :max="50">
     <template #default>
       <xs-noticeList

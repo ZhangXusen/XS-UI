@@ -1,358 +1,260 @@
-/**
- * Colors
- * -------------------------------------------------------------------------- */
-
+/* Shared tokens keep the documentation shell and live examples in one palette. */
 :root {
-  --vp-c-brand: #646cff;
-  --vp-c-brand-light: #747bff;
-  --vp-c-brand-lighter: #9499ff;
-  --vp-c-brand-lightest: #bcc0ff;
-  --vp-c-brand-dark: #535bf2;
-  --vp-c-brand-darker: #454ce1;
-  --vp-c-brand-dimm: rgba(100, 108, 255, 0.08);
-  --c-brand: #646cff;
-  --c-brand-light: #747bff;
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vp-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono",
+    monospace;
+  --vp-c-brand-1: #2555d8;
+  --vp-c-brand-2: #214bc0;
+  --vp-c-brand-3: #285bea;
+  --vp-c-brand-soft: rgba(40, 91, 234, 0.08);
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f7f9fc;
+  --vp-c-bg-soft: #f2f5fa;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-text-1: #17243b;
+  --vp-c-text-2: #52617a;
+  --vp-c-text-3: #6b7890;
+  --vp-c-divider: #e5eaf2;
+  --vp-c-border: #ccd5e4;
+  --vp-c-gutter: var(--vp-c-divider);
+  --vp-nav-bg-color: var(--vp-c-bg);
+  --vp-sidebar-bg-color: var(--vp-c-bg-alt);
+  --vp-code-bg: #f2f5fa;
+  --vp-code-block-bg: #f7f9fc;
+  --vp-button-brand-bg: #285bea;
+  --vp-button-brand-hover-bg: #214bc0;
+  --vp-button-brand-active-bg: #1d41a6;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-alt-bg: var(--vp-c-bg);
+  --vp-button-alt-hover-bg: var(--vp-c-bg-soft);
+  --vp-button-alt-border: var(--vp-c-border);
+  --vp-layout-max-width: 1480px;
+  --vp-sidebar-width: 264px;
+  --xs-hero-bg: #f5f8ff;
+  --xs-surface: #ffffff;
+  --xs-shadow: 0 20px 70px -26px rgba(28, 53, 105, 0.22);
+  --component-preview-border: var(--vp-c-divider);
 }
 
-/**
- * Component: Button
- * -------------------------------------------------------------------------- */
-
-:root {
-  --vp-button-brand-border: var(--vp-c-brand-light);
-  --vp-button-brand-text: var(--vp-c-white);
-  --vp-button-brand-bg: var(--vp-c-brand);
-  --vp-button-brand-hover-border: var(--vp-c-brand-light);
-  --vp-button-brand-hover-text: var(--vp-c-white);
-  --vp-button-brand-hover-bg: var(--vp-c-brand-light);
-  --vp-button-brand-active-border: var(--vp-c-brand-light);
-  --vp-button-brand-active-text: var(--vp-c-white);
-  --vp-button-brand-active-bg: var(--vp-button-brand-bg);
+html.dark {
+  --vp-c-brand-1: #a4bfff;
+  --vp-c-brand-2: #bfd1ff;
+  --vp-c-brand-3: #82a7ff;
+  --vp-c-brand-soft: rgba(130, 167, 255, 0.12);
+  --vp-c-bg: #101725;
+  --vp-c-bg-alt: #0d1320;
+  --vp-c-bg-soft: #1a2436;
+  --vp-c-bg-elv: #182235;
+  --vp-c-text-1: #e8eefb;
+  --vp-c-text-2: #b0bed5;
+  --vp-c-text-3: #8c9bb5;
+  --vp-c-divider: #28354a;
+  --vp-c-border: #3d4f6b;
+  --vp-code-bg: #1c2940;
+  --vp-code-block-bg: #0d1421;
+  --vp-button-brand-bg: #82a7ff;
+  --vp-button-brand-hover-bg: #a4bfff;
+  --vp-button-brand-active-bg: #bfd1ff;
+  --vp-button-brand-text: #101c33;
+  --vp-button-brand-hover-text: #101c33;
+  --vp-button-brand-active-text: #101c33;
+  --xs-hero-bg: #121d30;
+  --xs-surface: #152033;
+  --xs-shadow: 0 20px 70px -26px rgba(0, 0, 0, 0.55);
+  --component-preview-border: var(--vp-c-divider);
+  color-scheme: dark;
 }
 
-/**
- * Component: Home
- * -------------------------------------------------------------------------- */
-
-:root {
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(
-    120deg,
-    #bd34fe 30%,
-    #41d1ff
-  );
-
-  --vp-home-hero-image-background-image: linear-gradient(
-    -45deg,
-    #bd34fe 50%,
-    #47caff 50%
-  );
-  --vp-home-hero-image-filter: blur(40px);
+/* Element Plus uses the same surfaces and brand tokens, including teleports. */
+:root,
+html.dark {
+  --el-font-family: var(--vp-font-family-base);
+  --el-color-primary: #285bea;
+  --el-color-primary-light-3: #688cf0;
+  --el-color-primary-light-5: #94adf5;
+  --el-color-primary-light-7: #bfcef9;
+  --el-color-primary-light-8: #d4defb;
+  --el-color-primary-light-9: #eaf0fd;
+  --el-color-primary-dark-2: #2049bb;
+  --el-bg-color: var(--vp-c-bg);
+  --el-bg-color-page: var(--vp-c-bg-alt);
+  --el-bg-color-overlay: var(--vp-c-bg-elv);
+  --el-fill-color-blank: var(--vp-c-bg);
+  --el-fill-color: var(--vp-c-bg-soft);
+  --el-fill-color-light: var(--vp-c-bg-alt);
+  --el-fill-color-lighter: var(--vp-c-bg-soft);
+  --el-text-color-primary: var(--vp-c-text-1);
+  --el-text-color-regular: var(--vp-c-text-2);
+  --el-text-color-secondary: var(--vp-c-text-3);
+  --el-border-color: var(--vp-c-border);
+  --el-border-color-light: var(--vp-c-divider);
+  --el-border-color-lighter: var(--vp-c-divider);
+  --el-border-color-extra-light: var(--vp-c-divider);
+  --el-border-radius-base: 6px;
 }
 
-@media (min-width: 640px) {
-  :root {
-    --vp-home-hero-image-filter: blur(56px);
-  }
+html.dark {
+  --el-color-primary: #82a7ff;
+  --el-color-primary-light-3: #6685c4;
+  --el-color-primary-light-5: #4e6497;
+  --el-color-primary-light-7: #34436a;
+  --el-color-primary-light-8: #263452;
+  --el-color-primary-light-9: #1a2740;
+  --el-color-primary-dark-2: #a4bfff;
 }
 
-@media (min-width: 960px) {
-  :root {
-    --vp-home-hero-image-filter: blur(72px);
-  }
+.dark .el-button--primary {
+  --el-button-text-color: #101c33;
+  --el-button-hover-text-color: #101c33;
+  --el-button-active-text-color: #101c33;
+  --el-button-hover-bg-color: #a4bfff;
+  --el-button-hover-border-color: #a4bfff;
 }
 
-/**
- * Component: Custom Block
- * -------------------------------------------------------------------------- */
-
-:root {
-  --vp-custom-block-tip-border: var(--vp-c-brand);
-  --vp-custom-block-tip-text: var(--vp-c-brand-darker);
-  --vp-custom-block-tip-bg: var(--vp-c-brand-dimm);
-}
-
-.dark {
-  --vp-custom-block-tip-border: var(--vp-c-brand);
-  --vp-custom-block-tip-text: var(--vp-c-brand-lightest);
-  --vp-custom-block-tip-bg: var(--vp-c-brand-dimm);
-}
-
-/**
- * Component: Algolia
- * -------------------------------------------------------------------------- */
-
-.DocSearch {
-  --docsearch-primary-color: var(--vp-c-brand) !important;
-}
-
-/**
- * VitePress: Custom fix
- * -------------------------------------------------------------------------- */
-
-/*
-  Use lighter colors for links in dark mode for a11y.
-  Also specify some classes twice to have higher specificity
-  over scoped class data attribute.
-*/
-.dark .vp-doc a,
-.dark .vp-doc a > code,
-.dark .VPNavBarMenuLink.VPNavBarMenuLink:hover,
-.dark .VPNavBarMenuLink.VPNavBarMenuLink.active,
-.dark .link.link:hover,
-.dark .link.link.active,
-.dark .edit-link-button.edit-link-button,
-.dark .pager-link .title {
-  color: var(--vp-c-brand-lighter);
-}
-
-.dark .vp-doc a:hover,
-.dark .vp-doc a > code:hover {
-  color: var(--vp-c-brand-lightest);
-  opacity: 1;
-}
-.vp-doc a {
-  font-weight: normal;
-  text-decoration: none;
-}
-.vp-doc p {
-  margin: 0;
-}
-/* Transition by color instead of opacity */
-.dark .vp-doc .custom-block a {
-  transition: color 0.25s;
-}
-strong {
-  color: #00c1d4;
-}
-blockquote {
-  padding: 0 12px;
-  font-weight: 600;
-  border-left: 3px solid #6ee7b7 !important;
-  border-right: 3px solid #6ee7b7;
-  border-radius: 6px;
-}
-a:hover {
-  text-decoration: none !important;
-}
-summary {
-  font-weight: 600;
-}
-svg {
-  fill: var(--vp-c-text-1);
-}
-h1 {
-  /* h1 标签渐变色文本 */
-  display: inline-block;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: #0000;
-  overflow-wrap: anywhere;
-  background-image: linear-gradient(to right, #09c8ce, #eb2f96);
-  margin-bottom: 20px;
-}
-.VPHero {
-}
-.VPHero .name,
-.text,
-.tagline {
-  transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-  transform-origin: 0% 50%;
-}
-.text {
-  color: var(--vp-c-text-1);
-}
-.image-src {
-  transition: transform 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-}
-.VPHero .Layout {
-  position: relative;
-}
-
-.VPFooter {
-  position: absolute;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  border: none;
-  background-color: transparent;
-  text-align: center;
-  padding: 24px 32px;
-}
-.Layout .VPFooter .container {
-  display: inline-block;
-  transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-}
-.VPFooter .message,
-.copyright {
-  color: var(--vp-c-text-1);
-}
-.message .copyright:hover {
-  transform: scale(1.25);
-}
-.message .copyright:hover .message,
-.copyright {
-  font-weight: 600;
-}
-.VPNavBar.fill:not(.has-sidebar) {
-  border: none !important;
-  background-color: transparent !important;
-}
-.VPNavBar:not(.has-sidebar):not(.top) {
-  border: none;
-  background-color: transparent !important;
-}
-.VPNavBar {
-}
-.VPNavBar .curtain {
-  display: none;
-}
-.VPNavBar .content-body {
-  pointer-events: none;
-  border: none;
-  background-color: transparent !important;
-}
-.VPNavBar .VPNavBarSearch {
-  pointer-events: none;
+/* Navigation stays opaque and usable while scrolling. */
+.VPNavBar.home {
+  background: var(--vp-nav-bg-color);
+  border-bottom: 1px solid var(--vp-c-divider);
 }
 .VPNavBarTitle .title {
-  transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  gap: 3px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
 }
-.VPNavBarTitle .title .VPImage {
-  transition: transform 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+.VPNavBarTitle .logo {
+  width: 28px;
+  height: 28px;
 }
-.VPNavBarTitle .title:hover {
-  transform: scale(1.1);
-  color: #bd34fe;
+.VPSidebar {
+  border-right: 1px solid var(--vp-c-divider);
 }
-.VPNavBarTitle .title:hover .VPImage {
-  transform: scale(1.25);
+.VPSidebarItem.level-1 > .item > .link {
+  padding: 3px 12px;
+  margin: 2px -12px;
+  border-radius: 6px;
+  transition: background-color 0.18s;
 }
-.VPButton {
-  border-color: transparent !important;
-  border-radius: 12px !important;
+.VPSidebarItem.level-1 > .item > .link:hover {
+  background: var(--vp-c-bg-soft);
 }
-.VPButton.brand {
-  font-weight: 700;
-  border: none;
-  background: linear-gradient(to right, #09c8ce, #e4c31b, #eb2f96);
-  transition: all 0.25s;
+.VPSidebarItem.level-1.is-active > .item > .link {
+  background: var(--vp-c-brand-soft);
 }
-.VPButton.brand:hover {
-  background: linear-gradient(to right, #eb2f96, #09c8ce, #e4c31b);
+.VPSidebarItem.level-1.is-active > .item .text {
+  font-weight: 650;
 }
-.VPButton.alt {
-  background-color: transparent !important;
-  transition: all 0.25s;
+.VPDoc .content-container {
+  max-width: 820px !important;
 }
-.VPButton.alt:hover {
-  border-color: #41d1ff !important;
-  box-shadow: 0 0 3px 3px rgba(65, 209, 255, 0.12);
+.vp-doc {
+  line-height: 1.8;
 }
-.VPSwitch {
-  border-color: transparent !important;
-  background-color: transparent !important;
+.vp-doc h1 {
+  letter-spacing: -0.8px;
+  line-height: 1.4;
 }
-.VPSwitch:hover {
-  border-color: #e4c31b !important;
-  box-shadow: 0 0 3px 3px rgba(228, 195, 27, 0.12);
+.vp-doc h2 {
+  margin-top: 44px;
+  padding-top: 28px;
+  letter-spacing: -0.4px;
 }
-.DocSearch-Button {
-  border-radius: 12px;
-  background-color: rgba(0, 0, 0, 0.36);
-  transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+.vp-doc strong {
+  color: var(--vp-c-text-1);
 }
-.DocSearch-Button:hover {
-  transform: scale(1.1);
-  border-color: #bd34fe;
-  background-color: rgba(0, 0, 0, 0.36);
-  box-shadow: 0 0 3px 3px rgba(189, 52, 254, 0.12);
+.vp-doc p {
+  margin: 16px 0;
+}
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+.vp-doc th {
+  background: var(--vp-c-bg-alt);
+  white-space: nowrap;
+}
+.vp-doc .custom-block {
+  border-radius: 8px;
 }
 
-.DocSearch-Search-Icon,
-.DocSearch-Button-Placeholder {
-  color: #fff;
+/* Demo borders replace hard-coded light colors in the old examples. */
+.xs-demo {
+  padding: 28px;
+  margin: 24px 0;
+  overflow-x: auto;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
 }
-.DocSearch-Button-Key {
-  color: #fff;
+.xs-demo .el-form {
+  max-width: 100%;
 }
-.VPFeatures .container .items .item {
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+.xs-demo .el-progress + .el-button,
+.xs-demo .el-table + .el-button {
+  margin-top: 20px;
 }
-.VPFeatures .container .items .item .VPFeature {
-  border-radius: 36px;
-  border: none;
-  background-color: rgba(0, 0, 0, 0.36);
-  transition: all 0.25s;
+.xs-demo p:last-child {
+  margin-bottom: 0;
 }
-.VPFeatures .container .items .item .VPFeature .details {
-  color: rgba(255, 255, 255, 0.88);
+.vitepress-demo-preview__ant-design__container {
+  margin: 24px 0;
+  border-radius: 10px;
+  box-shadow: none;
 }
-.VPFeatures .container .items .item .VPFeature .icon {
-  width: 72px;
-  height: 72px;
-  font-size: 20px;
-  font-weight: 700;
-  border-radius: 28px;
-  background-image: radial-gradient(circle at 0%, #f669bb, #98e8de, #ffd666);
+
+/* Markdown table rules must not leak into the actual table component. */
+.vp-doc .el-table table {
+  display: table;
+  margin: 0;
+  overflow: visible;
 }
-.VPFeatures .container .items .item .VPFeature .logo {
-  width: 32px;
-  height: 32px;
+.vp-doc .el-table tr {
+  background: var(--el-table-tr-bg-color);
+  border: 0;
 }
-.VPFeatures .icon,
-.VPFeatures .title,
-.VPFeatures .details {
-  font-size: 18px;
-  color: #fff;
-  transition: all 0.25s;
+.vp-doc .el-table td,
+.vp-doc .el-table th {
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--el-table-border-color);
 }
-.VPFeatures .container .items .item:hover {
-  transform: scale(1.2);
-  transform-origin: 50%, 50%;
+.VPFooter {
+  position: static;
+  padding: 28px 24px;
+  background: var(--vp-c-bg-alt);
 }
-.VPFeatures .VPFeature {
-  border-color: #fbdf93;
-  background: linear-gradient(to right, #09c8ce, #e4c31b, #eb2f96);
-  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
-    0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+.VPFooter .message,
+.VPFooter .copyright {
+  color: var(--vp-c-text-2);
+  font-size: 12px;
 }
-.VPFeatures .VPFeature .icon {
-  background-image: radial-gradient(circle at 0%, #ffd666, #f669bb, #98e8de);
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 4px;
 }
-.VPLink .text {
-  transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-  transform-origin: 0% 50%;
+.xs-docs-home .VPHome {
+  margin-bottom: 0;
 }
-.VPLink .text:hover {
-  transform: scale(1.1);
-  font-weight: 600 !important;
+
+@media (max-width: 639px) {
+  .xs-demo {
+    padding: 18px;
+    margin: 20px 0;
+  }
+  .vp-doc h1 {
+    font-size: 28px;
+  }
 }
-.is-active .VPLink .text {
-  transform: scale(1.1) cubic-bezier(0.18, 0.89, 0.32, 1.28);
-  font-weight: 600 !important;
-}
-.pager-link {
-  border-radius: 12px !important;
-  transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important;
-}
-.pager-link:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 3px 3px rgba(100, 108, 255, 0.12);
-}
-.tag-version {
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: bold;
-  padding: 4px 8px;
-  margin-left: 8px;
-  border-radius: 12px;
-  display: inline-block;
-  vertical-align: top;
-  margin-top: 2px;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: #fff;
-  background: linear-gradient(to right, #41d1ff, #c41d7f);
+@media (prefers-reduced-motion: reduce) {
+  .xs-docs-home *,
+  .xs-docs-home *::before,
+  .xs-docs-home *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

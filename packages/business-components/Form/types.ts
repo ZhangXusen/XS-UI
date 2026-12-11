@@ -58,7 +58,7 @@ export interface FormOptions {
     limit?: number
   }
 }
-interface Callback {
+export interface Callback {
   (isValid?: boolean, invalidFields?: ValidateFieldsError): void
 }
 

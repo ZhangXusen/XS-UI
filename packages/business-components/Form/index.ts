@@ -6,5 +6,5 @@ export default {
     app.component("xs-form", Form)
   }
 }
-export const XsForm = Form
+export { default as XsForm } from "./index.vue"
 export * from "./types"

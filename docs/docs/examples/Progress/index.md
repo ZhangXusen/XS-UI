@@ -2,8 +2,12 @@
 
 支持后续更新、递增和递减；动画结束时到达目标值，卸载后停止动画。系统启用“减少动态效果”时直接显示目标值。
 
+<ClientOnly>
+<div class="xs-demo">
 <xs-progress :percentage="percentage" Animation :time="800" />
 <el-button @click="percentage = percentage === 65 ? 25 : 65">切换进度</el-button>
+</div>
+</ClientOnly>
 
 <script setup>
 import { ref } from "vue"

@@ -1,8 +1,8 @@
-# 弹出框表单
+# ModalForm 弹窗表单
 
 ## 效果
 
-<div style="padding:1em; border:1px solid #ccc;border-radius:10px;margin-top:20px;">
+<div class="xs-demo">
    <el-button type="primary" @click="open">open</el-button>
     <xs-modalForm
       isScroll

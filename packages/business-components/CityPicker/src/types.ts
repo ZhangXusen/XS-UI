@@ -5,6 +5,7 @@ export interface City {
 }
 
 export interface Province {
+  id: string
   name: string
   data: string[]
 }

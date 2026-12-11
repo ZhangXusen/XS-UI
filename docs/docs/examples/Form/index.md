@@ -1,8 +1,8 @@
-# 菜单
+# Form 配置表单
 
 ## 效果
 
-<div style="padding:1em; border:1px solid #ccc;border-radius:10px;margin-top:20px;">
+<div class="xs-demo">
    <xs-form
     ref="form"
     label-width="100px"
@@ -147,7 +147,7 @@ const options= [
   },
   {
     type: 'radio-group',
-    value: [],
+    value: '',
     label: '性别',
     prop: 'gender',
     rules: [
@@ -421,7 +421,7 @@ type = "primary"
   },
   {
     type: "radio-group",
-    value: [],
+    value: "",
     label: "性别",
     prop: "gender",
     rules: [

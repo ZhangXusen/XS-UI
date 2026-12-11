@@ -11,7 +11,7 @@ pnpm add elements-plus-plus element-plus
 # 或 npm install elements-plus-plus element-plus
 ```
 
-npm 发布版本与 main 分支可能不同。搜索图标、动态进度和表格修复等改进以仓库源码为准，发布后才能通过 npm 获取。
+本文能力对应待发布的 1.1.0，npm 当前版本为 1.0.6；体验文档中的改进请先使用源码。1.1.0 需要 Vue 3.5.13 或以上的 3.x 版本，Table 的加载状态需要通过 `loading` 显式传入。完整变化见 [更新记录](https://github.com/ZhangXusen/XS-UI/blob/main/CHANGELOG.md)。
 
 ## 源码开发
 
@@ -28,6 +28,8 @@ pnpm dev
 - `pnpm dev`：启动本地组件预览，默认端口 8080。
 - `pnpm docs:dev`：启动文档。
 - `pnpm test`：运行回归测试。
+- `pnpm typecheck:lib`：检查业务组件类型。
 - `pnpm build`、`pnpm docs:build`：构建预览和文档。
+- `pnpm build:components`：构建 npm 包、组件入口、样式与类型声明。
 
 源码使用 pnpm workspace；业务组件入口为 `@element-plus-plus/business-components`。浏览器支持跟随 Vue 3 和 Element Plus，IE11 不受支持。

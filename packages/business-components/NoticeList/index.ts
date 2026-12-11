@@ -6,6 +6,6 @@ export default {
     app.component("xs-noticeList", NoticeList)
   }
 }
-export const XsNoticeList = NoticeList
+export { default as XsNoticeList } from "./index.vue"
 
 export * from "./types"

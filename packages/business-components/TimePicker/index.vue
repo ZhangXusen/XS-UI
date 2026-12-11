@@ -9,7 +9,7 @@
         :start="startTimeStart"
         :step="startStep"
         :end="startTimeEnd"
-        v-bind="$attrs.startOptions"
+        v-bind="startOptions"
       ></el-time-select>
     </div>
     <div>
@@ -20,7 +20,7 @@
         :start="endTimeStart"
         :step="endStep"
         :end="endTimeEnd"
-        v-bind="$attrs.endOptions"
+        v-bind="endOptions"
       ></el-time-select>
     </div>
   </div>
@@ -28,7 +28,16 @@
 
 <script setup lang="ts">
 import { ref, watch } from "vue"
+import type { PropType } from "vue"
 const props = defineProps({
+  startOptions: {
+    type: Object as PropType<Record<string, unknown>>,
+    default: () => ({})
+  },
+  endOptions: {
+    type: Object as PropType<Record<string, unknown>>,
+    default: () => ({})
+  },
   //第一框(选择开始时间)
   startPlaceholder: {
     type: String,

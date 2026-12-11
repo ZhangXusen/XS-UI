@@ -6,5 +6,5 @@ export default {
     app.component("xs-table", Table)
   }
 }
-export const XsTable = Table
+export { default as XsTable } from "./index.vue"
 export * from "./types"

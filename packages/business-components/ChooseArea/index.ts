@@ -6,4 +6,4 @@ export default {
     app.component("xs-chooseArea", ChooseArea)
   }
 }
-export const XsChooseArea = ChooseArea
+export { default as XsChooseArea } from "./src/index.vue"

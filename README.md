@@ -26,7 +26,7 @@
   <img src="./docs/docs/public/readme-preview.svg" width="960" alt="XS-UI 组件能力示意：配置表格、搜索图标与动态进度" />
 </p>
 
-> 项目名称为 **XS-UI**，历史 npm 包名为 **elements-plus-plus**。仓库源码使用 pnpm workspace 管理；npm 已发布版本与 main 分支可能不同，本文新增能力以源码为准。
+> 项目名称为 **XS-UI**，npm 包名为 **elements-plus-plus**。本文能力对应待发布的 1.1.0，npm 当前版本为 1.0.6；体验这些改进请先使用仓库源码。版本变化与接入调整见 [更新记录](./CHANGELOG.md)。
 
 ## ✨ 为什么使用 XS-UI
 
@@ -151,15 +151,17 @@ const handleSelect = (name: string, code: string) => {
 
 环境：Node.js 22 LTS、pnpm 9.15.9（已在 `packageManager` 中固定）。
 
-| 命令              | 作用                |
-| ----------------- | ------------------- |
-| `pnpm dev`        | 启动组件预览        |
-| `pnpm build`      | 构建预览应用        |
-| `pnpm preview`    | 预览构建产物        |
-| `pnpm docs:dev`   | 启动 VitePress 文档 |
-| `pnpm docs:build` | 构建文档            |
-| `pnpm test`       | 运行组件回归测试    |
-| `pnpm test:watch` | 监听并运行测试      |
+| 命令                    | 作用                        |
+| ----------------------- | --------------------------- |
+| `pnpm dev`              | 启动组件预览                |
+| `pnpm build`            | 构建预览应用                |
+| `pnpm preview`          | 预览构建产物                |
+| `pnpm docs:dev`         | 启动 VitePress 文档         |
+| `pnpm docs:build`       | 构建文档                    |
+| `pnpm test`             | 运行组件回归测试            |
+| `pnpm test:watch`       | 监听并运行测试              |
+| `pnpm typecheck:lib`    | 检查业务组件类型            |
+| `pnpm build:components` | 构建 npm 包、组件入口及声明 |
 
 ```text
 XS-UI/
@@ -180,8 +182,22 @@ XS-UI/
 
 1. Fork 并新建分支，尽量让一次修改聚焦一个问题。
 2. 修改组件时同步更新示例；行为修复请补充相应回归测试。
-3. 提交前运行 `pnpm test`、`pnpm build` 和 `pnpm docs:build`。
+3. 提交前运行 `pnpm test`、`pnpm typecheck:lib`、`pnpm build` 和 `pnpm docs:build`。
 4. 在 PR 中说明使用场景、改动和验证结果。
+
+### 发布维护
+
+根目录为私有开发 workspace，实际发布目录为构建生成的 `lib/`。
+
+```bash
+pnpm test
+pnpm build:components
+npm pack ./lib --dry-run
+# 检查产物并完成 npm 登录后
+npm publish ./lib --access public
+```
+
+发布前更新根目录版本与 `CHANGELOG.md`；构建会复制版本、组件入口、样式和类型声明，保留 `elements-plus-plus/Table` 等组件子路径。
 
 ## 💙 致谢
 

@@ -14,6 +14,7 @@
   "author": "zxs",
   "license": "ISC",
   "devDependencies": {
+    "@element-plus-plus/utils": "workspace:*",
     "@element-plus-plus/base-components": "workspace:*",
     "@element-plus-plus/business-components": "workspace:*",
     "@vitejs/plugin-vue-jsx": "^3.1.0",

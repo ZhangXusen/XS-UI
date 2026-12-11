@@ -6,5 +6,5 @@ export default {
     app.component("xs-cityPicker", CityPicker)
   }
 }
-export const XsCityPicker = CityPicker
+export { default as XsCityPicker } from "./src/index.vue"
 export * from "./src/types"

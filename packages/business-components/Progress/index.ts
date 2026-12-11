@@ -7,4 +7,4 @@ export default {
   }
 }
 
-export const XsProgress = Progress
+export { default as XsProgress } from "./index.vue"

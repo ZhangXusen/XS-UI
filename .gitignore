@@ -12,6 +12,8 @@ dist-ssr
 *.local
 /docs/docs/.vitepress/cache
 dist
+/lib/
+*.tgz
 
 # Editor directories and files
 .vscode/*

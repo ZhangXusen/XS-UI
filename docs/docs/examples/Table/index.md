@@ -3,6 +3,7 @@
 通过配置列生成表格，支持单元格编辑、插槽和分页。loading 显式控制请求状态；数据为空时展示空状态。
 
 <ClientOnly>
+  <div class="xs-demo">
   <xs-table
     v-model:current-page="currentPage"
     v-model:page-size="pageSize"
@@ -15,6 +16,7 @@
   />
   <el-button @click="loading = !loading">切换加载状态</el-button>
   <p v-if="saved">最近保存：{{ saved }}</p>
+  </div>
 </ClientOnly>
 
 <script setup>

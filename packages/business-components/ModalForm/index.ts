@@ -6,4 +6,4 @@ export default {
     app.component("xs-modalForm", ModalForm)
   }
 }
-export const XsModalForm = ModalForm
+export { default as XsModalForm } from "./index.vue"

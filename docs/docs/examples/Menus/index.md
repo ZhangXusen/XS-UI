@@ -1,10 +1,10 @@
-# 菜单
+# Menus 导航菜单
 
 ## 效果
 
 ### 双层导航栏
 
-<div style="padding:1em; border:1px solid #ccc;border-radius:10px;margin-top:20px;">
+<div class="xs-demo">
  <xs-menus
 			:data="data1"
 			defaultActive="1"
@@ -17,7 +17,7 @@
 
 ### 无限层级导航栏
 
-<div style="padding:1em; border:1px solid #ccc;border-radius:10px;margin-top:20px;">
+<div class="xs-demo">
   <xs-infinite-menu :data="data2" :defaultActive="3"></xs-infinite-menu>
 </div>
 

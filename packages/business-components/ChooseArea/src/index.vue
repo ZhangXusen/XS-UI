@@ -123,7 +123,7 @@ watch(
 )
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 svg {
   width: 1.5em;
   height: 1.5em;

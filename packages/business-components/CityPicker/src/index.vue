@@ -127,7 +127,7 @@
 import { onMounted, ref } from "vue"
 import city from "../lib/cities.js"
 import province from "../lib/province.json"
-import { City, Province } from "./types.ts"
+import type { City, Province } from "./types"
 
 const emits = defineEmits(["chooseCity", "chooseProvince"])
 //选择结果
@@ -136,12 +136,22 @@ const visible = ref<boolean>(false)
 
 const radioVal = ref<string>("按城市")
 const selectVal = ref<string>("")
-const cities = ref(city.cities)
-const provinces = ref<Province>(province)
+const cities = ref<Record<string, City[]>>(city.cities)
+const provinces = ref<Record<string, Province[]>>(
+  Object.fromEntries(
+    Object.entries(province).map(([letter, items]) => [
+      letter,
+      items.map((item) => ({
+        ...item,
+        id: "id" in item ? item.id : `${letter}-${item.name}`
+      }))
+    ])
+  )
+)
 //所有Cities的备份
 const allCity = ref<City[]>([])
 //搜索下拉框
-const options = ref([])
+const options = ref<City[]>([])
 onMounted(() => {
   let values = Object.values(cities.value).flat(2)
   options.value = values
@@ -167,10 +177,10 @@ const filterMethod = (val: string) => {
 }
 //下拉框选择
 const changeSelect = (id: number) => {
-  console.log(id)
-  let city = allCity.value.find((item) => item.id === id)
-  console.log(city)
+  const city = allCity.value.find((item) => item.id === id)
+  if (!city) return
   result.value = city.name
+  visible.value = false
   if (radioVal.value === "按城市") {
     emits("chooseCity", city)
   } else {
@@ -188,9 +198,8 @@ const clickProvince = (item: string) => {
   visible.value = false
   emits("chooseProvince", item)
 }
-const clickAlp = (alpha: string) => {
-  console.log(alpha)
-  let el = document.getElementById(alpha)
+const clickAlp = (alpha: string | number) => {
+  let el = document.getElementById(String(alpha))
   if (el) el.scrollIntoView() //滚动到当前id元素的位置
 }
 </script>

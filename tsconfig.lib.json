@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "lib": ["ESNext", "DOM"],
+    "jsx": "preserve",
+    "strict": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "packages",
+    "outDir": "lib/types",
+    "types": ["vue/jsx"],
+    "baseUrl": ".",
+    "paths": { "@element-plus-plus/utils": ["packages/utils/index.ts"] }
+  },
+  "include": [
+    "packages/business-components/**/*.ts",
+    "packages/business-components/**/*.tsx",
+    "packages/business-components/**/*.vue",
+    "packages/utils/**/*.ts"
+  ]
+}

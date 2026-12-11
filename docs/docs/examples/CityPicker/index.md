@@ -2,7 +2,7 @@
 
 ## 效果
 
-<div class="xs-demo">
+<div class="xs-demo vp-raw">
    <xs-cityPicker></xs-cityPicker>
 </div>
 

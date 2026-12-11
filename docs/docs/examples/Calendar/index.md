@@ -3,7 +3,7 @@
 基于 FullCalendar 展示月视图与日程，支持日期点击和事件点击。示例使用当前月份，点击空白日期可以添加一条本地日程。
 
 <ClientOnly>
-<div class="xs-demo">
+<div class="xs-demo vp-raw">
   <xs-calendar :events="events" @date-click="addEvent" @event-click="selectEvent" />
   <p role="status">{{ feedback }}</p>
 </div>
@@ -39,12 +39,12 @@ const events = ref([{ title: "项目讨论", start: "2026-12-11" }])
 
 ## 常用属性与事件
 
-| 名称 | 说明 | 默认值 |
-| --- | --- | --- |
-| events | 日程数组，包含 title、start 等字段 | 内置示例日程 |
-| local | 日历语言 | zh-cn |
-| initialView | 初始视图 | dayGridMonth |
-| buttonText | 工具栏按钮文字 | 内置中文文案 |
-| headerToolbar | 顶部工具栏布局 | 标题与上一月 / 今天 / 下一月 |
-| dateClick | 点击日期，返回 FullCalendar 日期信息 | — |
-| eventClick | 点击事件，返回 FullCalendar 事件信息 | — |
+| 名称          | 说明                                         | 默认值                       |
+| ------------- | -------------------------------------------- | ---------------------------- |
+| events        | 日程数组，包含 title、start 等字段，end 可选 | []                           |
+| local         | 日历语言                                     | zh-cn                        |
+| initialView   | 初始视图                                     | dayGridMonth                 |
+| buttonText    | 工具栏按钮文字                               | 内置中文文案                 |
+| headerToolbar | 顶部工具栏布局                               | 标题与上一月 / 今天 / 下一月 |
+| dateClick     | 点击日期，返回 FullCalendar 日期信息         | —                            |
+| eventClick    | 点击事件，返回 FullCalendar 事件信息         | —                            |

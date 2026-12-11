@@ -1,15 +1,12 @@
 <template>
-  <el-menu :default-active="defaultActive" :router="router" v-bind="$attrs">
+  <el-menu :default-active="defaultActive" :router="router">
     <template v-for="(item, i) in data" :key="i">
       <!-- 父菜单 -->
       <el-menu-item
         v-if="!item[children] || !item[children].length"
-        :index="item.index"
+        :index="item[index]"
       >
-        <component
-          :is="`el-icon-${toLine(item[icon])}`"
-          v-if="item[icon]"
-        ></component>
+        <xs-icon :name="item[icon]" />
         <span>{{ item[name] }}</span>
       </el-menu-item>
       <!-- 子菜单 -->
@@ -19,10 +16,7 @@
       >
         <!-- 父导航的标题 -->
         <template #title>
-          <component
-            :is="`el-icon-${toLine(item[icon])}`"
-            v-if="item[icon]"
-          ></component>
+          <xs-icon :name="item[icon]" />
           <span>{{ item[name] }}</span>
         </template>
         <!-- 导航栏的内容 -->
@@ -31,10 +25,7 @@
           :key="i1"
           :index="item1[index]"
         >
-          <component
-            :is="`el-icon-${toLine(item1[icon])}`"
-            v-if="item1[icon]"
-          ></component>
+          <xs-icon :name="item1[icon]" />
           <span>{{ item1[name] }}</span>
         </el-menu-item>
       </el-sub-menu>
@@ -44,8 +35,8 @@
 
 <script lang="ts" setup>
 import { PropType } from "vue"
-import { toLine } from "@element-plus-plus/utils"
-// import { MenuItem } from "./types.js";
+import { ElMenu, ElMenuItem, ElSubMenu } from "element-plus"
+import XsIcon from "../internal/Icon.vue"
 
 const props = defineProps({
   data: {

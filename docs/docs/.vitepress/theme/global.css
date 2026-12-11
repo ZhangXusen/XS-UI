@@ -206,21 +206,11 @@ html.dark {
   box-shadow: none;
 }
 
-/* Markdown table rules must not leak into the actual table component. */
-.vp-doc .el-table table {
-  display: table;
-  margin: 0;
-  overflow: visible;
-}
-.vp-doc .el-table tr {
-  background: var(--el-table-tr-bg-color);
-  border: 0;
-}
-.vp-doc .el-table td,
-.vp-doc .el-table th {
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid var(--el-table-border-color);
+.xs-demo > [role="status"] {
+  margin: 16px 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.7;
 }
 .VPFooter {
   position: static;

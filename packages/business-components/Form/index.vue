@@ -2,6 +2,7 @@
   <el-form
     v-if="model"
     ref="form"
+    class="xs-form"
     :model="model"
     :rules="rules"
     :validate-on-rule-change="false"
@@ -34,7 +35,7 @@
           v-bind="item.UploadAttrs"
         >
           <slot name="uploadArea"></slot>
-          <slot name="uploadTip"></slot>
+          <template #tip><slot name="uploadTip"></slot></template>
         </el-upload>
         <div v-if="item.type === 'editor'" id="editor"></div>
       </el-form-item>
@@ -189,6 +190,57 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+.xs-form {
+  min-width: 0;
+  :deep(.el-form-item__content) {
+    min-width: 0;
+  }
+  :deep(.el-upload) {
+    display: inline-flex;
+  }
+  :deep(.w-e-toolbar),
+  :deep(.w-e-text-container),
+  :deep(.w-e-menu-panel) {
+    background-color: var(--el-bg-color) !important;
+    border-color: var(--el-border-color) !important;
+    color: var(--el-text-color-primary);
+  }
+  :deep(.w-e-text-container) {
+    width: 100%;
+  }
+  :deep(.w-e-toolbar) {
+    z-index: 2 !important;
+  }
+  :deep(.w-e-text-container) {
+    z-index: 1 !important;
+  }
+  :deep(.w-e-toolbar .w-e-menu:hover) {
+    background-color: var(--el-fill-color-light);
+  }
+  :deep(.w-e-toolbar .w-e-menu i) {
+    color: var(--el-text-color-secondary);
+  }
+  :deep(.w-e-text p) {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 480px) {
+  .xs-form {
+    :deep(.el-form-item) {
+      display: block;
+    }
+    :deep(.el-form-item__label) {
+      width: auto !important;
+      height: auto;
+      margin-bottom: 8px;
+      justify-content: flex-start;
+      line-height: 1.6;
+    }
+    :deep(.el-form-item__content) {
+      margin-left: 0 !important;
+    }
+  }
+}
 .menu-icon-svg {
   svg {
     width: 1em;

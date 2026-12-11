@@ -5,25 +5,18 @@
       {{ text }}
     </div>
     <div class="icon">
-      <component
-        :is="`el-icon-${toLine(icon)}`"
-        v-if="type === 'up'"
+      <xs-icon
+        :name="icon"
         :class="{ reverse: reverseColor }"
         :style="{ color: props.color }"
-      ></component>
-      <component
-        :is="`el-icon-${toLine(icon)}`"
-        v-else
-        :class="{ reverse: reverseColor }"
-        :style="{ color: props.color }"
-      ></component>
+      />
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { useSlots } from "vue"
-import { toLine } from "@element-plus-plus/utils"
+import XsIcon from "../internal/Icon.vue"
 
 export interface TrendProps {
   type?: string
@@ -41,7 +34,7 @@ const props = withDefaults(defineProps<TrendProps>(), {
   color: "red",
   upColor: "red",
   reverseColor: false,
-  textColor: "black",
+  textColor: "inherit",
   icon: "arrowup"
 })
 </script>

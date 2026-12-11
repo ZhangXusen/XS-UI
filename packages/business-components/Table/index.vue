@@ -99,13 +99,14 @@
   <div
     v-if="pagination && !isLoading"
     :style="{ justifyContent: justifyContent }"
-    class="pagination"
+    class="xs-table-pagination"
   >
     <el-pagination
       :current-page="currentPage"
       :page-size="pageSize"
       :page-sizes="pageSizes"
       :total="total"
+      :pager-count="5"
       layout="total, sizes, prev, pager, next, jumper"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -386,9 +387,57 @@ svg {
   }
 }
 
-.pagination {
+.xs-table-pagination {
   display: flex;
   align-items: center;
   margin-top: 16px;
+  min-width: 0;
+  :deep(.el-pagination) {
+    flex-wrap: wrap;
+    justify-content: inherit;
+    gap: 8px 0;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media (max-width: 640px) {
+  .xs-table-pagination {
+    :deep(.el-pagination) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      width: 100%;
+      gap: 10px 0;
+      --el-pagination-button-width: 24px;
+      --el-pagination-font-size: 12px;
+    }
+    :deep(.el-pagination__total) {
+      grid-column: 1;
+    }
+    :deep(.el-pagination__sizes) {
+      grid-column: 2 / 4;
+      justify-self: end;
+      margin: 0;
+    }
+    :deep(.btn-prev) {
+      grid-row: 2;
+      grid-column: 1;
+      margin: 0;
+    }
+    :deep(.el-pager) {
+      grid-row: 2;
+      grid-column: 2;
+      justify-self: center;
+    }
+    :deep(.btn-next) {
+      grid-row: 2;
+      grid-column: 3;
+      margin: 0;
+    }
+    :deep(.el-pagination__jump) {
+      grid-column: 1 / 4;
+      justify-self: end;
+      margin: 0;
+    }
+  }
 }
 </style>

@@ -2,7 +2,7 @@
 
 ## 效果
 
-<div class="xs-demo">
+<div class="xs-demo vp-raw">
    <el-button type="primary" @click="open">open</el-button>
     <xs-modalForm
       isScroll

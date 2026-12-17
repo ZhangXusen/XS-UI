@@ -14,6 +14,9 @@ import Progress from "./Progress"
 import Table from "./Table"
 import TimePicker from "./TimePicker"
 import Trend from "./Trend"
+import RemoteSelect from "./RemoteSelect"
+import DiffViewer from "./DiffViewer"
+import UploadQueue from "./UploadQueue"
 import { toLine } from "@element-plus-plus/utils"
 
 export * from "@element-plus-plus/utils"
@@ -30,6 +33,9 @@ export * from "./Progress"
 export * from "./Table"
 export * from "./TimePicker"
 export * from "./Trend"
+export * from "./RemoteSelect"
+export * from "./DiffViewer"
+export * from "./UploadQueue"
 
 const components = [
   ChooseIcon,
@@ -44,7 +50,10 @@ const components = [
   Progress,
   Table,
   TimePicker,
-  Trend
+  Trend,
+  RemoteSelect,
+  DiffViewer,
+  UploadQueue
 ]
 
 export default {

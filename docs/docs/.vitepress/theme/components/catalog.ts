@@ -42,6 +42,24 @@ export const components = [
     featured: true
   },
   {
+    name: "RemoteSelect",
+    title: "远程选择",
+    description: "异步搜索、分页与已选值回显",
+    category: "选择输入"
+  },
+  {
+    name: "DiffViewer",
+    title: "数据差异",
+    description: "对比嵌套数据，支持按类型筛选与遮罩",
+    category: "数据展示"
+  },
+  {
+    name: "UploadQueue",
+    title: "上传队列",
+    description: "并发上传、进度、取消和单文件重试",
+    category: "选择输入"
+  },
+  {
     name: "CityPicker",
     title: "城市选择",
     description: "按字母与省份查找城市",

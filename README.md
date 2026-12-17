@@ -50,6 +50,14 @@
 | [🧭 Menus](./packages/business-components/Menus)           | 配置导航菜单                   | [🔔 Notification](./packages/business-components/Notification) | 通知入口             |
 | [📬 NoticeList](./packages/business-components/NoticeList) | 通知列表                       |                                                                |                      |
 
+新增的高级组件：
+
+| 组件 | 独立能力 | 配套导出 |
+| --- | --- | --- |
+| [RemoteSelect](./packages/business-components/RemoteSelect) | 防抖搜索、分页、单选与多选、ID 回显 | `useXsRemoteOptions` |
+| [DiffViewer](./packages/business-components/DiffViewer) | 嵌套数据对比、键控数组、变更筛选、敏感值遮罩 | `diffRecords` |
+| [UploadQueue](./packages/business-components/UploadQueue) | 并发、进度、取消、单文件重试 | `useXsUploadQueue` |
+
 ### 基础组件
 
 源码还提供 Button、Input、Select、Switch、Icon、Collapse、Dropdown、Message、Tooltip 及 Form；Tree 正在开发。入口见 [base-components](./packages/base-components)。基础组件与业务组件的实现和依赖不同，接入前请查看对应源码与预览。
